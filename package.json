@@ -1,0 +1,19 @@
+{
+  "name": "neuro-atlas-core",
+  "version": "1.0.0",
+  "description": "NEURO ATLAS 2070 · CORE — учебная модель целого мозга (Курамото + Ходжкин–Хаксли), статический сайт для GitHub Pages",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "serve": "node tools/serve.mjs --dir . --port 4173",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
