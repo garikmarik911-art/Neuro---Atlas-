@@ -1,0 +1,25 @@
+{
+  "name": "Нейроатлас — симулятор инсульта",
+  "short_name": "Нейроатлас",
+  "description": "Интерактивная 3D-модель мозга и тела: инсульт, реабилитация, генетика — с ИИ-фигурой и ИИ-неврологом.",
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05030a",
+  "theme_color": "#05030a",
+  "lang": "ru",
+  "dir": "ltr",
+  "categories": ["medical", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/network-brain.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow" },
+    { "src": "/screenshots/figure-3d.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow" }
+  ]
+}
