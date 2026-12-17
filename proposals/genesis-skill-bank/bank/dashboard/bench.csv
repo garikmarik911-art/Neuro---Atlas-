@@ -1,0 +1,12 @@
+component,measure,value,unit
+fortress.gate.ed25519,Допусков в секунду,4909,1/с
+fortress.gate.ed25519,Время допуска,0.203692770499998,мс
+fortress.durable.sqlite,Коммит при истории 10,0.965,мс
+fortress.durable.sqlite,Коммит при истории 100,1.071,мс
+fortress.durable.sqlite,Коммит при истории 500,2.344,мс
+fortress.durable.sqlite,Коммит при истории 1000,2.908,мс
+neuro.hodgkin-huxley.rk4,100 мс симуляции (5000 шагов RK4),4.181457999977283,мс
+dyn.kuramoto.network,"1000 шагов, 51 осциллятор",8.304734999896027,мс
+math.fft.radix2,FFT N=2048,0.06365300004836172,мс
+math.fft.radix2,FFT N=16384,0.6951729999855161,мс
+math.fft.radix2,FFT N=65536,3.235160000040196,мс

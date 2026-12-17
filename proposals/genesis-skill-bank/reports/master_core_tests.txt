@@ -1,0 +1,960 @@
+TAP version 13
+# Subtest: authorized workflow
+ok 1 - authorized workflow
+  ---
+  duration_ms: 7.127746
+  type: 'test'
+  ...
+# Subtest: cross tenant
+ok 2 - cross tenant
+  ---
+  duration_ms: 0.946881
+  type: 'test'
+  ...
+# Subtest: no self review
+ok 3 - no self review
+  ---
+  duration_ms: 0.529092
+  type: 'test'
+  ...
+# Subtest: client denied
+ok 4 - client denied
+  ---
+  duration_ms: 0.558554
+  type: 'test'
+  ...
+# Subtest: unknown token
+ok 5 - unknown token
+  ---
+  duration_ms: 0.466443
+  type: 'test'
+  ...
+# Subtest: expired
+ok 6 - expired
+  ---
+  duration_ms: 0.616348
+  type: 'test'
+  ...
+# Subtest: revoked
+ok 7 - revoked
+  ---
+  duration_ms: 0.550249
+  type: 'test'
+  ...
+# Subtest: no arbitrary methods
+ok 8 - no arbitrary methods
+  ---
+  duration_ms: 0.666003
+  type: 'test'
+  ...
+# Subtest: same tenant ticket isolation
+ok 9 - same tenant ticket isolation
+  ---
+  duration_ms: 0.92632
+  type: 'test'
+  ...
+# Subtest: owner status only
+ok 10 - owner status only
+  ---
+  duration_ms: 3.333388
+  type: 'test'
+  ...
+# Subtest: master cannot reserve
+ok 11 - master cannot reserve
+  ---
+  duration_ms: 0.670809
+  type: 'test'
+  ...
+# Subtest: unknown identity
+ok 12 - unknown identity
+  ---
+  duration_ms: 0.418895
+  type: 'test'
+  ...
+# Subtest: health
+ok 13 - health
+  ---
+  duration_ms: 129.507781
+  type: 'test'
+  ...
+# Subtest: integrity
+ok 14 - integrity
+  ---
+  duration_ms: 6.186735
+  type: 'test'
+  ...
+# Subtest: organism
+ok 15 - organism
+  ---
+  duration_ms: 4.002123
+  type: 'test'
+  ...
+# Subtest: query encoding
+ok 16 - query encoding
+  ---
+  duration_ms: 6.39159
+  type: 'test'
+  ...
+# Subtest: invalid query
+ok 17 - invalid query
+  ---
+  duration_ms: 0.552076
+  type: 'test'
+  ...
+# Subtest: missing token
+ok 18 - missing token
+  ---
+  duration_ms: 0.212025
+  type: 'test'
+  ...
+# Subtest: wrong token
+ok 19 - wrong token
+  ---
+  duration_ms: 4.448523
+  type: 'test'
+  ...
+# Subtest: redirect blocked
+ok 20 - redirect blocked
+  ---
+  duration_ms: 4.711347
+  type: 'test'
+  ...
+# Subtest: invalid JSON
+ok 21 - invalid JSON
+  ---
+  duration_ms: 5.23858
+  type: 'test'
+  ...
+# Subtest: response cap
+ok 22 - response cap
+  ---
+  duration_ms: 8.225402
+  type: 'test'
+  ...
+# Subtest: timeout
+ok 23 - timeout
+  ---
+  duration_ms: 52.802569
+  type: 'test'
+  ...
+# Subtest: no mutation API
+ok 24 - no mutation API
+  ---
+  duration_ms: 0.417664
+  type: 'test'
+  ...
+# Subtest: reservation and settlement
+ok 25 - reservation and settlement
+  ---
+  duration_ms: 1.595411
+  type: 'test'
+  ...
+# Subtest: cost reservation cap
+ok 26 - cost reservation cap
+  ---
+  duration_ms: 0.444276
+  type: 'test'
+  ...
+# Subtest: token reservation cap
+ok 27 - token reservation cap
+  ---
+  duration_ms: 0.146822
+  type: 'test'
+  ...
+# Subtest: concurrency
+ok 28 - concurrency
+  ---
+  duration_ms: 0.195517
+  type: 'test'
+  ...
+# Subtest: request count
+ok 29 - request count
+  ---
+  duration_ms: 0.207034
+  type: 'test'
+  ...
+# Subtest: cycle count
+ok 30 - cycle count
+  ---
+  duration_ms: 0.174207
+  type: 'test'
+  ...
+# Subtest: tenant isolation
+ok 31 - tenant isolation
+  ---
+  duration_ms: 0.188155
+  type: 'test'
+  ...
+# Subtest: replay
+ok 32 - replay
+  ---
+  duration_ms: 0.159
+  type: 'test'
+  ...
+# Subtest: stop
+ok 33 - stop
+  ---
+  duration_ms: 0.361784
+  type: 'test'
+  ...
+# Subtest: overrun stops new work
+ok 34 - overrun stops new work
+  ---
+  duration_ms: 0.430286
+  type: 'test'
+  ...
+# Subtest: uncertain usage charges reservation
+ok 35 - uncertain usage charges reservation
+  ---
+  duration_ms: 0.162837
+  type: 'test'
+  ...
+# Subtest: invalid numbers
+ok 36 - invalid numbers
+  ---
+  duration_ms: 0.300303
+  type: 'test'
+  ...
+# Subtest: snapshot copy
+ok 37 - snapshot copy
+  ---
+  duration_ms: 0.094717
+  type: 'test'
+  ...
+# Subtest: invalid settlement retains reservation
+ok 38 - invalid settlement retains reservation
+  ---
+  duration_ms: 0.242936
+  type: 'test'
+  ...
+# Subtest: missing probes hold
+ok 39 - missing probes hold
+  ---
+  duration_ms: 1.134184
+  type: 'test'
+  ...
+# Subtest: all healthy
+ok 40 - all healthy
+  ---
+  duration_ms: 0.414467
+  type: 'test'
+  ...
+# Subtest: error dominates
+ok 41 - error dominates
+  ---
+  duration_ms: 0.241966
+  type: 'test'
+  ...
+# Subtest: invalid response unknown
+ok 42 - invalid response unknown
+  ---
+  duration_ms: 0.191553
+  type: 'test'
+  ...
+# Subtest: throw handled
+ok 43 - throw handled
+  ---
+  duration_ms: 0.210378
+  type: 'test'
+  ...
+# Subtest: timeout
+ok 44 - timeout
+  ---
+  duration_ms: 11.012654
+  type: 'test'
+  ...
+# Subtest: no secret fields
+ok 45 - no secret fields
+  ---
+  duration_ms: 0.406907
+  type: 'test'
+  ...
+# Subtest: invalid timeout
+ok 46 - invalid timeout
+  ---
+  duration_ms: 0.376023
+  type: 'test'
+  ...
+# Subtest: key required
+ok 47 - key required
+  ---
+  duration_ms: 0.328258
+  type: 'test'
+  ...
+# Subtest: HTTP access and read-only
+ok 48 - HTTP access and read-only
+  ---
+  duration_ms: 31.871086
+  type: 'test'
+  ...
+# Subtest: happy path
+ok 49 - happy path
+  ---
+  duration_ms: 1.569752
+  type: 'test'
+  ...
+# Subtest: crossTenant
+ok 50 - crossTenant
+  ---
+  duration_ms: 0.296542
+  type: 'test'
+  ...
+# Subtest: wrongRole
+ok 51 - wrongRole
+  ---
+  duration_ms: 0.2161
+  type: 'test'
+  ...
+# Subtest: unknown
+ok 52 - unknown
+  ---
+  duration_ms: 0.228584
+  type: 'test'
+  ...
+# Subtest: prematureReview
+ok 53 - prematureReview
+  ---
+  duration_ms: 0.137257
+  type: 'test'
+  ...
+# Subtest: prematureComplete
+ok 54 - prematureComplete
+  ---
+  duration_ms: 0.095226
+  type: 'test'
+  ...
+# Subtest: doubleClaim
+ok 55 - doubleClaim
+  ---
+  duration_ms: 0.111114
+  type: 'test'
+  ...
+# Subtest: wrongWorker
+ok 56 - wrongWorker
+  ---
+  duration_ms: 0.278296
+  type: 'test'
+  ...
+# Subtest: selfReview
+ok 57 - selfReview
+  ---
+  duration_ms: 0.327835
+  type: 'test'
+  ...
+# Subtest: publication
+ok 58 - publication
+  ---
+  duration_ms: 0.309057
+  type: 'test'
+  ...
+# Subtest: oversize
+ok 59 - oversize
+  ---
+  duration_ms: 0.275663
+  type: 'test'
+  ...
+# Subtest: unauthorizedSubmit
+ok 60 - unauthorizedSubmit
+  ---
+  duration_ms: 0.077827
+  type: 'test'
+  ...
+# Subtest: FAIL
+ok 61 - FAIL
+  ---
+  duration_ms: 0.123364
+  type: 'test'
+  ...
+# Subtest: HOLD
+ok 62 - HOLD
+  ---
+  duration_ms: 0.054391
+  type: 'test'
+  ...
+# Subtest: copy isolation
+ok 63 - copy isolation
+  ---
+  duration_ms: 0.164058
+  type: 'test'
+  ...
+# Subtest: queue cap
+ok 64 - queue cap
+  ---
+  duration_ms: 0.186942
+  type: 'test'
+  ...
+# (node:1093) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: durable commit and reopen
+ok 65 - durable commit and reopen
+  ---
+  duration_ms: 18.125397
+  type: 'test'
+  ...
+# Subtest: failed verification unchanged
+ok 66 - failed verification unchanged
+  ---
+  duration_ms: 4.702629
+  type: 'test'
+  ...
+# Subtest: tenant isolation
+ok 67 - tenant isolation
+  ---
+  duration_ms: 5.501155
+  type: 'test'
+  ...
+# Subtest: tampered history blocked
+ok 68 - tampered history blocked
+  ---
+  duration_ms: 5.586265
+  type: 'test'
+  ...
+# Subtest: anchor detects truncation
+ok 69 - anchor detects truncation
+  ---
+  duration_ms: 7.421328
+  type: 'test'
+  ...
+# Subtest: signed approval
+ok 70 - signed approval
+  ---
+  duration_ms: 4.658777
+  type: 'test'
+  ...
+# Subtest: worst run rejects
+ok 71 - worst run rejects
+  ---
+  duration_ms: 0.749099
+  type: 'test'
+  ...
+# Subtest: guard rejects
+ok 72 - guard rejects
+  ---
+  duration_ms: 0.834856
+  type: 'test'
+  ...
+# Subtest: three runs required
+ok 73 - three runs required
+  ---
+  duration_ms: 0.548365
+  type: 'test'
+  ...
+# Subtest: tenant isolation
+ok 74 - tenant isolation
+  ---
+  duration_ms: 1.055047
+  type: 'test'
+  ...
+# Subtest: duplicate
+ok 75 - duplicate
+  ---
+  duration_ms: 0.511514
+  type: 'test'
+  ...
+# Subtest: premature approval
+ok 76 - premature approval
+  ---
+  duration_ms: 0.423115
+  type: 'test'
+  ...
+# Subtest: signed FAIL holds
+ok 77 - signed FAIL holds
+  ---
+  duration_ms: 0.849171
+  type: 'test'
+  ...
+# Subtest: wrong evidence holds
+ok 78 - wrong evidence holds
+  ---
+  duration_ms: 0.993587
+  type: 'test'
+  ...
+# Subtest: immutable returned data
+ok 79 - immutable returned data
+  ---
+  duration_ms: 0.547745
+  type: 'test'
+  ...
+# Subtest: no repeat transition
+ok 80 - no repeat transition
+  ---
+  duration_ms: 0.464898
+  type: 'test'
+  ...
+# Subtest: history records transitions
+ok 81 - history records transitions
+  ---
+  duration_ms: 0.812297
+  type: 'test'
+  ...
+# Subtest: valid signed proposal
+ok 82 - valid signed proposal
+  ---
+  duration_ms: 4.372964
+  type: 'test'
+  ...
+# Subtest: tenant mismatch
+ok 83 - tenant mismatch
+  ---
+  duration_ms: 0.863522
+  type: 'test'
+  ...
+# Subtest: baseline mismatch
+ok 84 - baseline mismatch
+  ---
+  duration_ms: 0.719968
+  type: 'test'
+  ...
+# Subtest: candidate mismatch
+ok 85 - candidate mismatch
+  ---
+  duration_ms: 0.690028
+  type: 'test'
+  ...
+# Subtest: scope denied
+ok 86 - scope denied
+  ---
+  duration_ms: 0.770184
+  type: 'test'
+  ...
+# Subtest: tampered signature
+ok 87 - tampered signature
+  ---
+  duration_ms: 0.818713
+  type: 'test'
+  ...
+# Subtest: expired approval
+ok 88 - expired approval
+  ---
+  duration_ms: 0.814935
+  type: 'test'
+  ...
+# Subtest: signed FAIL
+ok 89 - signed FAIL
+  ---
+  duration_ms: 0.95264
+  type: 'test'
+  ...
+# Subtest: signed HOLD
+ok 90 - signed HOLD
+  ---
+  duration_ms: 1.226953
+  type: 'test'
+  ...
+# Subtest: author conflict
+ok 91 - author conflict
+  ---
+  duration_ms: 2.475672
+  type: 'test'
+  ...
+# Subtest: missing evidence
+ok 92 - missing evidence
+  ---
+  duration_ms: 1.030535
+  type: 'test'
+  ...
+# Subtest: tampered proposal
+ok 93 - tampered proposal
+  ---
+  duration_ms: 0.586624
+  type: 'test'
+  ...
+# Subtest: replay
+ok 94 - replay
+  ---
+  duration_ms: 0.942412
+  type: 'test'
+  ...
+# Subtest: confirmed totals
+ok 95 - confirmed totals
+  ---
+  duration_ms: 2.16609
+  type: 'test'
+  ...
+# Subtest: tenant isolation
+ok 96 - tenant isolation
+  ---
+  duration_ms: 0.264058
+  type: 'test'
+  ...
+# Subtest: cancelled excluded
+ok 97 - cancelled excluded
+  ---
+  duration_ms: 0.168764
+  type: 'test'
+  ...
+# Subtest: end exclusive
+ok 98 - end exclusive
+  ---
+  duration_ms: 0.098806
+  type: 'test'
+  ...
+# Subtest: start inclusive
+ok 99 - start inclusive
+  ---
+  duration_ms: 0.160231
+  type: 'test'
+  ...
+# Subtest: duplicate rejected
+ok 100 - duplicate rejected
+  ---
+  duration_ms: 0.208353
+  type: 'test'
+  ...
+# Subtest: invalid price rejected
+ok 101 - invalid price rejected
+  ---
+  duration_ms: 0.125753
+  type: 'test'
+  ...
+# Subtest: invalid status rejected
+ok 102 - invalid status rejected
+  ---
+  duration_ms: 0.094956
+  type: 'test'
+  ...
+# Subtest: no fabricated revenue or retention
+ok 103 - no fabricated revenue or retention
+  ---
+  duration_ms: 0.315571
+  type: 'test'
+  ...
+# Subtest: empty data
+ok 104 - empty data
+  ---
+  duration_ms: 0.245357
+  type: 'test'
+  ...
+# Subtest: capacity optional
+ok 105 - capacity optional
+  ---
+  duration_ms: 0.118371
+  type: 'test'
+  ...
+# Subtest: capacity calculation
+ok 106 - capacity calculation
+  ---
+  duration_ms: 0.108666
+  type: 'test'
+  ...
+# Subtest: boundary duration clipped
+ok 107 - boundary duration clipped
+  ---
+  duration_ms: 0.076926
+  type: 'test'
+  ...
+# Subtest: demand ordering
+ok 108 - demand ordering
+  ---
+  duration_ms: 0.116543
+  type: 'test'
+  ...
+# Subtest: recommendation requires sample
+ok 109 - recommendation requires sample
+  ---
+  duration_ms: 0.59772
+  type: 'test'
+  ...
+# Subtest: cancellation recommendation
+ok 110 - cancellation recommendation
+  ---
+  duration_ms: 0.191477
+  type: 'test'
+  ...
+# Subtest: capacity inconsistency flagged
+ok 111 - capacity inconsistency flagged
+  ---
+  duration_ms: 0.087045
+  type: 'test'
+  ...
+# Subtest: invalid window
+ok 112 - invalid window
+  ---
+  duration_ms: 0.1042
+  type: 'test'
+  ...
+# Subtest: bounded working
+ok 113 - bounded working
+  ---
+  duration_ms: 3.589125
+  type: 'test'
+  ...
+# Subtest: session isolation
+ok 114 - session isolation
+  ---
+  duration_ms: 0.618629
+  type: 'test'
+  ...
+# Subtest: tenant isolation
+ok 115 - tenant isolation
+  ---
+  duration_ms: 0.773628
+  type: 'test'
+  ...
+# Subtest: episodes not knowledge
+ok 116 - episodes not knowledge
+  ---
+  duration_ms: 2.510322
+  type: 'test'
+  ...
+# Subtest: signed promotion
+ok 117 - signed promotion
+  ---
+  duration_ms: 2.245682
+  type: 'test'
+  ...
+# Subtest: agent cannot promote
+ok 118 - agent cannot promote
+  ---
+  duration_ms: 0.708314
+  type: 'test'
+  ...
+# Subtest: FAIL blocked
+ok 119 - FAIL blocked
+  ---
+  duration_ms: 1.058213
+  type: 'test'
+  ...
+# Subtest: tampered fact blocked
+ok 120 - tampered fact blocked
+  ---
+  duration_ms: 0.569757
+  type: 'test'
+  ...
+# Subtest: duplicate blocked
+ok 121 - duplicate blocked
+  ---
+  duration_ms: 2.53925
+  type: 'test'
+  ...
+# Subtest: stale baseline blocked
+ok 122 - stale baseline blocked
+  ---
+  duration_ms: 1.139044
+  type: 'test'
+  ...
+# Subtest: clear working
+ok 123 - clear working
+  ---
+  duration_ms: 0.524208
+  type: 'test'
+  ...
+# Subtest: invalid query rejected
+ok 124 - invalid query rejected
+  ---
+  duration_ms: 0.27851
+  type: 'test'
+  ...
+# (node:1128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: restart preserves events
+ok 125 - restart preserves events
+  ---
+  duration_ms: 6.989332
+  type: 'test'
+  ...
+# Subtest: tenant isolation
+ok 126 - tenant isolation
+  ---
+  duration_ms: 4.592393
+  type: 'test'
+  ...
+# Subtest: tamper detected
+ok 127 - tamper detected
+  ---
+  duration_ms: 4.780229
+  type: 'test'
+  ...
+# Subtest: backup restore
+ok 128 - backup restore
+  ---
+  duration_ms: 6.950909
+  type: 'test'
+  ...
+# Subtest: invalid payload rejected
+ok 129 - invalid payload rejected
+  ---
+  duration_ms: 5.213415
+  type: 'test'
+  ...
+# Subtest: invalid tenant rejected
+ok 130 - invalid tenant rejected
+  ---
+  duration_ms: 3.495987
+  type: 'test'
+  ...
+# (node:1135) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: restart holds uncertain task and preserves completed and queued
+ok 131 - restart holds uncertain task and preserves completed and queued
+  ---
+  duration_ms: 12.929901
+  type: 'test'
+  ...
+# Subtest: duplicate and premature completion denied
+ok 132 - duplicate and premature completion denied
+  ---
+  duration_ms: 4.819042
+  type: 'test'
+  ...
+# Subtest: tenant isolation
+ok 133 - tenant isolation
+  ---
+  duration_ms: 5.872597
+  type: 'test'
+  ...
+# Subtest: invalid history fails closed
+ok 134 - invalid history fails closed
+  ---
+  duration_ms: 5.223218
+  type: 'test'
+  ...
+# Subtest: returned state is detached
+ok 135 - returned state is detached
+  ---
+  duration_ms: 5.681997
+  type: 'test'
+  ...
+# (node:1142) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: killed writer before commit preserves anchored state
+ok 136 - killed writer before commit preserves anchored state
+  ---
+  duration_ms: 41.83963
+  type: 'test'
+  ...
+# Subtest: committed corruption survives crash and is rejected
+ok 137 - committed corruption survives crash and is rejected
+  ---
+  duration_ms: 33.31941
+  type: 'test'
+  ...
+# Subtest: committed deletion survives crash and anchor blocks reset
+ok 138 - committed deletion survives crash and anchor blocks reset
+  ---
+  duration_ms: 31.831118
+  type: 'test'
+  ...
+# Subtest: uncommitted deletion is recovered
+ok 139 - uncommitted deletion is recovered
+  ---
+  duration_ms: 33.339988
+  type: 'test'
+  ...
+# Subtest: signed commit
+ok 140 - signed commit
+  ---
+  duration_ms: 5.285667
+  type: 'test'
+  ...
+# Subtest: foreign tenant
+ok 141 - foreign tenant
+  ---
+  duration_ms: 1.171955
+  type: 'test'
+  ...
+# Subtest: stale baseline
+ok 142 - stale baseline
+  ---
+  duration_ms: 0.938735
+  type: 'test'
+  ...
+# Subtest: wrong scope
+ok 143 - wrong scope
+  ---
+  duration_ms: 0.893223
+  type: 'test'
+  ...
+# Subtest: self verification
+ok 144 - self verification
+  ---
+  duration_ms: 0.769172
+  type: 'test'
+  ...
+# Subtest: failed verification
+ok 145 - failed verification
+  ---
+  duration_ms: 0.895399
+  type: 'test'
+  ...
+# Subtest: held verification
+ok 146 - held verification
+  ---
+  duration_ms: 0.779889
+  type: 'test'
+  ...
+# Subtest: candidate tamper
+ok 147 - candidate tamper
+  ---
+  duration_ms: 0.52051
+  type: 'test'
+  ...
+# Subtest: signature tamper
+ok 148 - signature tamper
+  ---
+  duration_ms: 1.341926
+  type: 'test'
+  ...
+# Subtest: replay
+ok 149 - replay
+  ---
+  duration_ms: 1.300275
+  type: 'test'
+  ...
+# Subtest: snapshot isolation
+ok 150 - snapshot isolation
+  ---
+  duration_ms: 0.605741
+  type: 'test'
+  ...
+# Subtest: internal error locks
+ok 151 - internal error locks
+  ---
+  duration_ms: 0.919902
+  type: 'test'
+  ...
+# Subtest: workflow budget and episodic memory
+ok 152 - workflow budget and episodic memory
+  ---
+  duration_ms: 4.997392
+  type: 'test'
+  ...
+# Subtest: cross tenant isolation
+ok 153 - cross tenant isolation
+  ---
+  duration_ms: 1.107924
+  type: 'test'
+  ...
+# Subtest: budget denies excess
+ok 154 - budget denies excess
+  ---
+  duration_ms: 0.641391
+  type: 'test'
+  ...
+# Subtest: analytics tenant forced
+ok 155 - analytics tenant forced
+  ---
+  duration_ms: 0.950242
+  type: 'test'
+  ...
+# Subtest: unknown health remains HOLD
+ok 156 - unknown health remains HOLD
+  ---
+  duration_ms: 1.334086
+  type: 'test'
+  ...
+# Subtest: evolution role and cycle limits
+ok 157 - evolution role and cycle limits
+  ---
+  duration_ms: 0.886958
+  type: 'test'
+  ...
+1..157
+# tests 157
+# suites 0
+# pass 157
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1592.430508

@@ -1,0 +1,407 @@
+{
+ "results": [
+  {
+   "skill": "fnv1a",
+   "check": "test vectors \"\", \"a\", \"foobar\"",
+   "value": [
+    "811c9dc5",
+    "e40c292c",
+    "bf9cf968"
+   ],
+   "threshold": [
+    "811c9dc5",
+    "e40c292c",
+    "bf9cf968"
+   ],
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "rng",
+   "check": "KS vs U(0,1), n=20000 (p-value)",
+   "value": 0.7284,
+   "threshold": ">0.01",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "rng",
+   "check": "same seed \u2192 same value",
+   "value": [
+    0.6011037519201636,
+    0.6011037519201636
+   ],
+   "threshold": "equal",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "rng",
+   "check": "lag-1 autocorrelation",
+   "value": -0.00957,
+   "threshold": "|r|<0.03",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "gauss",
+   "check": "KS vs N(0,1) (p-value)",
+   "value": 0.9074,
+   "threshold": ">0.01",
+   "verdict": "PASS",
+   "note": "mean=-0.0056 sd=1.0011"
+  },
+  {
+   "skill": "fft",
+   "check": "radix-2 N=8 max rel error vs numpy",
+   "value": 2.2543938823884854e-16,
+   "threshold": "<1e-9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "fft",
+   "check": "radix-2 N=256 max rel error vs numpy",
+   "value": 1.9783151103178008e-15,
+   "threshold": "<1e-9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "fft",
+   "check": "radix-2 N=4096 max rel error vs numpy",
+   "value": 3.692873000001791e-14,
+   "threshold": "<1e-9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "fft",
+   "check": "radix-2 N=65536 max rel error vs numpy",
+   "value": 8.756493011872695e-13,
+   "threshold": "<1e-9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "psd",
+   "check": "Hann periodogram vs scipy (density, one-sided), max rel err",
+   "value": 2.206495606346068e-15,
+   "threshold": "<1e-9",
+   "verdict": "PASS",
+   "note": "Nyquist bin omitted by design"
+  },
+  {
+   "skill": "psd",
+   "check": "peak frequency of 10 Hz test tone",
+   "value": 10.009765625,
+   "threshold": "10\u00b10.13 Hz",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "bandPower",
+   "check": "alpha share for 10 Hz tone",
+   "value": 0.799,
+   "threshold": ">0.6",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "lz76",
+   "check": "8 sequences vs textbook LZ76",
+   "value": "mismatches: 0",
+   "threshold": "0",
+   "verdict": "PASS",
+   "note": "[]"
+  },
+  {
+   "skill": "lz76",
+   "check": "Kaspar\u2013Schuster 1987 worked example 0001101001000101",
+   "value": 6,
+   "threshold": 6,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "pearson",
+   "check": "vs numpy corrcoef",
+   "value": 3.3306690738754696e-16,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "binarize",
+   "check": "graph0 adjacency vs numpy top-k threshold",
+   "value": 0,
+   "threshold": "0 differing cells",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph0 n=20 mean clustering vs networkx",
+   "value": 2.7755575615628914e-17,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph0 global efficiency vs networkx",
+   "value": 1.1102230246251565e-16,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph0 char. path length vs networkx",
+   "value": 0.0,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph0 betweenness vs networkx (normalized)",
+   "value": 1.3877787807814457e-17,
+   "threshold": "<1e-9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "louvain",
+   "check": "graph0 reported Q vs networkx modularity of same partition",
+   "value": 0.054714003628056285,
+   "threshold": "<1e-9",
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "skill": "louvain",
+   "check": "graph0 TRUE Q of partition vs networkx Louvain best-of-10",
+   "value": 0.8913,
+   "threshold": "ratio \u22650.9",
+   "verdict": "FAIL",
+   "note": "single-level local moving only (no aggregation phase)"
+  },
+  {
+   "skill": "binarize",
+   "check": "graph1 adjacency vs numpy top-k threshold",
+   "value": 0,
+   "threshold": "0 differing cells",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph1 n=51 mean clustering vs networkx",
+   "value": 0.0,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph1 global efficiency vs networkx",
+   "value": 3.3306690738754696e-16,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph1 char. path length vs networkx",
+   "value": 0.0,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph1 betweenness vs networkx (normalized)",
+   "value": 1.3877787807814457e-17,
+   "threshold": "<1e-9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "louvain",
+   "check": "graph1 reported Q vs networkx modularity of same partition",
+   "value": 0.022323617380113847,
+   "threshold": "<1e-9",
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "skill": "louvain",
+   "check": "graph1 TRUE Q of partition vs networkx Louvain best-of-10",
+   "value": 0.8001,
+   "threshold": "ratio \u22650.9",
+   "verdict": "FAIL",
+   "note": "single-level local moving only (no aggregation phase)"
+  },
+  {
+   "skill": "binarize",
+   "check": "graph2 adjacency vs numpy top-k threshold",
+   "value": 0,
+   "threshold": "0 differing cells",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph2 n=51 mean clustering vs networkx",
+   "value": 1.1102230246251565e-16,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph2 global efficiency vs networkx",
+   "value": 0.0,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph2 char. path length vs networkx",
+   "value": 0.0,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "graphMetrics",
+   "check": "graph2 betweenness vs networkx (normalized)",
+   "value": 3.469446951953614e-18,
+   "threshold": "<1e-9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "louvain",
+   "check": "graph2 reported Q vs networkx modularity of same partition",
+   "value": 0.020520597380097233,
+   "threshold": "<1e-9",
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "skill": "louvain",
+   "check": "graph2 TRUE Q of partition vs networkx Louvain best-of-10",
+   "value": 0.7849,
+   "threshold": "ratio \u22650.9",
+   "verdict": "FAIL",
+   "note": "single-level local moving only (no aggregation phase)"
+  },
+  {
+   "skill": "HH",
+   "check": "RK4 dt=0.005 ms: interpolated spike times vs DOP853 events (1e-12)",
+   "value": "7/7 spikes, max \u0394t=7.49e-06 ms",
+   "threshold": "same count, \u0394t < 1% of dt (5e-05 ms)",
+   "verdict": "PASS",
+   "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+  },
+  {
+   "skill": "HH",
+   "check": "RK4 dt=0.01 ms: interpolated spike times vs DOP853 events (1e-12)",
+   "value": "7/7 spikes, max \u0394t=1.67e-05 ms",
+   "threshold": "same count, \u0394t < 1% of dt (0.0001 ms)",
+   "verdict": "PASS",
+   "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+  },
+  {
+   "skill": "HH",
+   "check": "RK4 dt=0.02 ms: interpolated spike times vs DOP853 events (1e-12)",
+   "value": "7/7 spikes, max \u0394t=5.47e-05 ms",
+   "threshold": "same count, \u0394t < 1% of dt (0.0002 ms)",
+   "verdict": "PASS",
+   "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+  },
+  {
+   "skill": "HH",
+   "check": "RK4 dt=0.05 ms: interpolated spike times vs DOP853 events (1e-12)",
+   "value": "7/7 spikes, max \u0394t=2.85e-04 ms",
+   "threshold": "same count, \u0394t < 1% of dt (0.0005 ms)",
+   "verdict": "PASS",
+   "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+  },
+  {
+   "skill": "HH",
+   "check": "dt=0.1 ms (outside guard) loses spikes \u2014 guard justified",
+   "value": 2,
+   "threshold": "\u2260 reference count",
+   "verdict": "PASS",
+   "note": "adapter rejects dt > 0.05"
+  },
+  {
+   "skill": "HH",
+   "check": "rheobase behaviour: f(I=0)=0 and f increases with I",
+   "value": [
+    0,
+    0,
+    68.32467887402511,
+    86.46928610959343,
+    108.60711376597685
+   ],
+   "threshold": "f0=0, monotone \u22655 \u00b5A/cm\u00b2",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "Kc",
+   "check": "formula vs Kuramoto mean-field theory (Gaussian g, \u03c3 in Hz)",
+   "value": 0.0,
+   "threshold": "<1e-12",
+   "verdict": "PASS",
+   "note": "valid for all-to-all mean field; on sparse connectome only an approximation"
+  },
+  {
+   "skill": "Journal",
+   "check": "hash chain valid before tamper",
+   "value": true,
+   "threshold": true,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "skill": "Journal",
+   "check": "tamper of past event detected",
+   "value": false,
+   "threshold": false,
+   "verdict": "PASS",
+   "note": ""
+  }
+ ],
+ "hh": [
+  {
+   "dt": 0.005,
+   "spikes": 7,
+   "ref_spikes": 7,
+   "max_spike_time_err_ms": 7.485831874598503e-06
+  },
+  {
+   "dt": 0.01,
+   "spikes": 7,
+   "ref_spikes": 7,
+   "max_spike_time_err_ms": 1.6737776564745843e-05
+  },
+  {
+   "dt": 0.02,
+   "spikes": 7,
+   "ref_spikes": 7,
+   "max_spike_time_err_ms": 5.4703802526034906e-05
+  },
+  {
+   "dt": 0.05,
+   "spikes": 7,
+   "ref_spikes": 7,
+   "max_spike_time_err_ms": 0.00028505716979054796
+  }
+ ]
+}

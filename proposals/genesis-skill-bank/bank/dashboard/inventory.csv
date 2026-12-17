@@ -1,0 +1,26 @@
+unit,purpose,kind,status,note
+BrainTripleView_v193.html · 54_figure3d,"Движок 3D-фигуры canvas-2D (скелет, мышцы, походка, приступы)",app-specific,INVENTORIED,Кандидат в NEURAL CORE после выделения API
+BrainTripleView_v193.html · 92_deficit,Поражение → поза скелета,app-specific,INVENTORIED,Связан с 54; правила учебные
+BrainTripleView_v193.html · 93_hq,Штаб: 9 панелей + цепочка происхождения (шина извлечена отдельно),app-specific,INVENTORIED,UI специфичен
+BrainTripleView_v193.html · 59_health,Цикл проверить → записать → восстановить,app-specific,INVENTORIED,Идея совпадает с ops.recovery.hold
+BrainTripleView_v193.html · 63–67_knowledge,Научное ядро: утверждения с источниками,app-specific,INVENTORIED,Кандидат в SCIENTIFIC MEMORY (нужен экспорт в JSON)
+BrainTripleView_v193.html · 96_guide,AHA/ASA 2026 — окна лечения,app-specific,INVENTORIED,Медицина: перенос только с рецензией
+BrainTripleView_v193.html · 96b–d_cascade,Численный каскад + генератор гипотез,app-specific,INVENTORIED,Кандидат в DISCOVERY ENGINE; не проверялся здесь
+BrainTripleView_v193.html · 96e_anat_lab,Лаборатория анатомии,app-specific,INVENTORIED,UI
+BrainTripleView_v193.html · 98_i18n,"Перевод интерфейса на лету, 10 языков",app-specific,INVENTORIED,"Универсальная механика, привязана к DOM"
+BrainTripleView_v193.html · ORG (Организм),Реконсилер want/probe/apply/ok с лимитом лечения,app-specific,INVENTORIED,Универсальный паттерн; привязан к readApp()
+NEURO_ATLAS_2070_v33_COMPACT_CORE.zip,"UI-прототип: панель движений, камеры",app-specific,INVENTORIED,Свой отчёт: 10/10 блоков JS проходят синтаксис; E2E в браузере не подтверждён
+NEURO_ATLAS_2070_LOCAL_SERVER.zip,Локальный сервер (python http) + three 0.160 из CDN,app-specific,INVENTORIED,"server.py — 973 байта, stdlib"
+BrainTripleView.jsx (928 КБ),Старый React-исходник,app-specific,INVENTORIED,INTEGRATION_MAP: кандидат на удаление владельцем — не трогать
+genesis-discovery (repo),Пустой: только README,-,EMPTY,Запись из этой сессии запрещена (нет доступа GitHub App)
+MASTER-AI-unified-multimaster-v2-candidate.zip,88 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+GENESIS-CORE-3.1.0a27-unreleased (3).zip,322 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+GENESIS-CORE-patch-candidate.zip,290 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+auto-loop-governance.zip,9 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+auto-loop (1).zip,23 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+GENESIS_CORE_GPT_LOOP_starter.zip,3 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+genesis-loop-0.1.0.zip,16 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+Auto-Company-main.zip,353 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+AutoLoop-Windows.zip,10 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+AI-AUTO-LOOP-FORTRESS-CORE-v0.1.0.zip,11 файлов в архиве,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет
+GENESIS_INTEGRATION_BLUEPRINT.md,архив,-,"REFERENCED, NOT AVAILABLE IN SESSION",Указан в COMPONENT_REGISTRY пакета MASTER AI; в сессии файла нет

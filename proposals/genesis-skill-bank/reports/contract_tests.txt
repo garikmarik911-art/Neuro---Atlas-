@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: every skill satisfies the standard interface
+ok 1 - every skill satisfies the standard interface
+  ---
+  duration_ms: 1.149913
+  type: 'test'
+  ...
+# Subtest: skills run deterministically on sample inputs
+ok 2 - skills run deterministically on sample inputs
+  ---
+  duration_ms: 172.576233
+  type: 'test'
+  ...
+# Subtest: louvain v2 reports Newman modularity exactly on two cliques
+ok 3 - louvain v2 reports Newman modularity exactly on two cliques
+  ---
+  duration_ms: 2.748377
+  type: 'test'
+  ...
+# Subtest: louvain v2 rejects negative weights
+ok 4 - louvain v2 rejects negative weights
+  ---
+  duration_ms: 0.15035
+  type: 'test'
+  ...
+# Subtest: event bus: topics, wildcard, unsubscribe, isolation, bounded history
+ok 5 - event bus: topics, wildcard, unsubscribe, isolation, bounded history
+  ---
+  duration_ms: 0.550128
+  type: 'test'
+  ...
+# Subtest: ai gateway: unavailable without runtime
+ok 6 - ai gateway: unavailable without runtime
+  ---
+  duration_ms: 1.74635
+  type: 'test'
+  ...
+# Subtest: ai gateway: timeout, busy key, shape, fenced JSON, not_granted
+ok 7 - ai gateway: timeout, busy key, shape, fenced JSON, not_granted
+  ---
+  duration_ms: 335.44915
+  type: 'test'
+  ...
+# Subtest: owner key not pinned → HOLD
+ok 8 - owner key not pinned → HOLD
+  ---
+  duration_ms: 1.744787
+  type: 'test'
+  ...
+# Subtest: no approval file → HOLD
+ok 9 - no approval file → HOLD
+  ---
+  duration_ms: 0.209128
+  type: 'test'
+  ...
+# Subtest: approval signed by a different key → HOLD
+ok 10 - approval signed by a different key → HOLD
+  ---
+  duration_ms: 1.768932
+  type: 'test'
+  ...
+# Subtest: approval for other evidence (checks changed after signing) → HOLD
+ok 11 - approval for other evidence (checks changed after signing) → HOLD
+  ---
+  duration_ms: 0.91973
+  type: 'test'
+  ...
+# Subtest: failed verification → HOLD even with valid owner approval
+ok 12 - failed verification → HOLD even with valid owner approval
+  ---
+  duration_ms: 0.37205
+  type: 'test'
+  ...
+# Subtest: pinned owner key + valid signed approval → ALLOW
+ok 13 - pinned owner key + valid signed approval → ALLOW
+  ---
+  duration_ms: 0.755211
+  type: 'test'
+  ...
+# Subtest: build script holds no owner private key
+ok 14 - build script holds no owner private key
+  ---
+  duration_ms: 0.717214
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 636.249505

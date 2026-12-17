@@ -1,0 +1,100 @@
+id,engine,kind
+math.fft.radix2,NEURO ATLAS,universal
+math.fft.radix2,NEURAL CORE (физиология/симуляция),universal
+math.fft.radix2,Kraken bot / трейдинг,universal
+math.fft.radix2,AI AUTO-LOOP,universal
+signal.psd.hann,NEURO ATLAS,universal
+signal.psd.hann,NEURAL CORE (физиология/симуляция),universal
+signal.psd.hann,Kraken bot / трейдинг,universal
+signal.psd.hann,DISCOVERY ENGINE,universal
+signal.bandpower.eeg,NEURO ATLAS,universal
+signal.bandpower.eeg,NEURAL CORE (физиология/симуляция),universal
+complexity.lz76,NEURO ATLAS,universal
+complexity.lz76,NEURAL CORE (физиология/симуляция),universal
+complexity.lz76,Kraken bot / трейдинг,universal
+complexity.lz76,DISCOVERY ENGINE,universal
+complexity.lzc.normalized,NEURO ATLAS,universal
+complexity.lzc.normalized,NEURAL CORE (физиология/симуляция),universal
+complexity.lzc.normalized,Kraken bot / трейдинг,universal
+complexity.lzc.normalized,DISCOVERY ENGINE,universal
+stats.pearson,NEURO ATLAS,universal
+stats.pearson,"GENESIS CORE (анализ, гипотезы)",universal
+stats.pearson,Kraken bot / трейдинг,universal
+stats.pearson,AI AUTO-LOOP,universal
+stats.pearson,DISCOVERY ENGINE,universal
+rand.mulberry,NEURO ATLAS,universal
+rand.mulberry,NEURAL CORE (физиология/симуляция),universal
+rand.mulberry,AI AUTO-LOOP,universal
+rand.mulberry,"GENESIS CORE (анализ, гипотезы)",universal
+rand.mulberry,Kraken bot / трейдинг,universal
+rand.mulberry,MASTER AI Academy,universal
+rand.gauss.boxmuller,NEURO ATLAS,universal
+rand.gauss.boxmuller,NEURAL CORE (физиология/симуляция),universal
+rand.gauss.boxmuller,AI AUTO-LOOP,universal
+rand.gauss.boxmuller,Kraken bot / трейдинг,universal
+hash.fnv1a32,NEURO ATLAS,universal
+hash.fnv1a32,AI AUTO-LOOP,universal
+hash.fnv1a32,SCIENTIFIC MEMORY,universal
+graph.metrics,NEURO ATLAS,universal
+graph.metrics,NEURAL CORE (физиология/симуляция),universal
+graph.metrics,DISCOVERY ENGINE,universal
+graph.metrics,"GENESIS CORE (анализ, гипотезы)",universal
+graph.binarize.density,NEURO ATLAS,universal
+graph.binarize.density,NEURAL CORE (физиология/симуляция),universal
+graph.louvain,NEURO ATLAS,universal
+graph.louvain,NEURAL CORE (физиология/симуляция),universal
+graph.louvain,DISCOVERY ENGINE,universal
+graph.louvain,"GENESIS CORE (анализ, гипотезы)",universal
+graph.louvain,MASTER AI,universal
+neuro.hodgkin-huxley.rk4,NEURO ATLAS,universal
+neuro.hodgkin-huxley.rk4,NEURAL CORE (физиология/симуляция),universal
+neuro.fI-curve,NEURO ATLAS,universal
+neuro.fI-curve,NEURAL CORE (физиология/симуляция),universal
+dyn.kuramoto.network,NEURO ATLAS,universal
+dyn.kuramoto.network,NEURAL CORE (физиология/симуляция),universal
+dyn.kuramoto.network,DISCOVERY ENGINE,universal
+dyn.kuramoto.Kc,NEURO ATLAS,universal
+dyn.kuramoto.Kc,NEURAL CORE (физиология/симуляция),universal
+prov.journal.hashchain,NEURO ATLAS,universal
+prov.journal.hashchain,SCIENTIFIC MEMORY,universal
+prov.journal.hashchain,AI AUTO-LOOP,universal
+prov.journal.hashchain,"GENESIS CORE (анализ, гипотезы)",universal
+bus.events.topic,NEURO ATLAS,universal
+bus.events.topic,AI AUTO-LOOP,universal
+bus.events.topic,MASTER AI,universal
+bus.events.topic,"GENESIS CORE (анализ, гипотезы)",universal
+fortress.gate.ed25519,FORTRESS CORE,universal
+fortress.gate.ed25519,"GENESIS CORE (анализ, гипотезы)",universal
+fortress.gate.ed25519,AI AUTO-LOOP,universal
+fortress.gate.ed25519,MASTER AI,universal
+fortress.gate.ed25519,NEURO ATLAS,universal
+fortress.transaction,FORTRESS CORE,universal
+fortress.transaction,"GENESIS CORE (анализ, гипотезы)",universal
+fortress.transaction,MASTER AI,universal
+fortress.durable.sqlite,FORTRESS CORE,universal
+fortress.durable.sqlite,SCIENTIFIC MEMORY,universal
+fortress.durable.sqlite,MASTER AI,universal
+fortress.durable.sqlite,"GENESIS CORE (анализ, гипотезы)",universal
+ops.recovery.hold,AI AUTO-LOOP,universal
+ops.recovery.hold,MASTER AI,universal
+ops.recovery.hold,FORTRESS CORE,universal
+memory.governed,SCIENTIFIC MEMORY,universal
+memory.governed,"GENESIS CORE (анализ, гипотезы)",universal
+memory.governed,AI AUTO-LOOP,universal
+memory.governed,MASTER AI Academy,universal
+evolution.governed,AI AUTO-LOOP,universal
+evolution.governed,"GENESIS CORE (анализ, гипотезы)",universal
+evolution.governed,MASTER AI Academy,universal
+access.sessions,MASTER AI,app-specific
+budget.limits,MASTER AI,universal
+budget.limits,AI AUTO-LOOP,universal
+business.intelligence,MASTER AI,app-specific
+bridge.genesis.readonly,MASTER AI,universal
+bridge.genesis.readonly,"GENESIS CORE (анализ, гипотезы)",universal
+coordinator.unified,MASTER AI,universal
+coordinator.unified,AI AUTO-LOOP,universal
+control.server,MASTER AI,app-specific
+ai.gateway.claude,NEURO ATLAS,universal
+ai.gateway.claude,AI AUTO-LOOP,universal
+ai.gateway.claude,MASTER AI,universal
+ai.gateway.claude,"GENESIS CORE (анализ, гипотезы)",universal

@@ -1,0 +1,19 @@
+{
+ "fortress": {
+  "admitted": 2000,
+  "of": 2000,
+  "per_admit_ms": 0.203692770499998,
+  "admits_per_s": 4909,
+  "replay_rejected": "200/200"
+ },
+ "durable": {
+  "apply_median_ms_at_history": {
+   "10": 0.965,
+   "100": 1.071,
+   "500": 2.344,
+   "1000": 2.908
+  },
+  "db_bytes": 4390440,
+  "note": "check() re-verifies the full hash chain on every apply → O(n) per commit"
+ }
+}

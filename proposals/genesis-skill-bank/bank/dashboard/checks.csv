@@ -1,0 +1,74 @@
+id,check,value,threshold,verdict
+math.fft.radix2,radix-2 N=8 max rel error vs numpy,2.25e-16,<1e-9,PASS
+math.fft.radix2,radix-2 N=256 max rel error vs numpy,1.98e-15,<1e-9,PASS
+math.fft.radix2,radix-2 N=4096 max rel error vs numpy,3.69e-14,<1e-9,PASS
+math.fft.radix2,radix-2 N=65536 max rel error vs numpy,8.76e-13,<1e-9,PASS
+signal.psd.hann,"Hann periodogram vs scipy (density, one-sided), max rel err",2.21e-15,<1e-9,PASS
+signal.psd.hann,peak frequency of 10 Hz test tone,10,10±0.13 Hz,PASS
+signal.bandpower.eeg,alpha share for 10 Hz tone,0.799,>0.6,PASS
+complexity.lz76,8 sequences vs textbook LZ76,mismatches: 0,0,PASS
+complexity.lz76,Kaspar–Schuster 1987 worked example 0001101001000101,6,6,PASS
+complexity.lzc.normalized,deterministic with same seed (sd over 50 calls),0,,PASS
+stats.pearson,vs numpy corrcoef,3.33e-16,<1e-12,PASS
+rand.mulberry,"KS vs U(0,1), n=20000 (p-value)",0.728,>0.01,PASS
+rand.mulberry,same seed → same value,"[0.6011037519201636, 0.6011037519201636]",equal,PASS
+rand.mulberry,lag-1 autocorrelation,-0.00957,|r|<0.03,PASS
+rand.gauss.boxmuller,"KS vs N(0,1) (p-value)",0.907,>0.01,PASS
+hash.fnv1a32,"test vectors """", ""a"", ""foobar""","[""811c9dc5"", ""e40c292c"", ""bf9cf968""]","[""811c9dc5"", ""e40c292c"", ""bf9cf968""]",PASS
+graph.metrics,graph0 n=20 mean clustering vs networkx,2.78e-17,<1e-12,PASS
+graph.metrics,graph0 global efficiency vs networkx,1.11e-16,<1e-12,PASS
+graph.metrics,graph0 char. path length vs networkx,0,<1e-12,PASS
+graph.metrics,graph0 betweenness vs networkx (normalized),1.39e-17,<1e-9,PASS
+graph.metrics,graph1 n=51 mean clustering vs networkx,0,<1e-12,PASS
+graph.metrics,graph1 global efficiency vs networkx,3.33e-16,<1e-12,PASS
+graph.metrics,graph1 char. path length vs networkx,0,<1e-12,PASS
+graph.metrics,graph1 betweenness vs networkx (normalized),1.39e-17,<1e-9,PASS
+graph.metrics,graph2 n=51 mean clustering vs networkx,1.11e-16,<1e-12,PASS
+graph.metrics,graph2 global efficiency vs networkx,0,<1e-12,PASS
+graph.metrics,graph2 char. path length vs networkx,0,<1e-12,PASS
+graph.metrics,graph2 betweenness vs networkx (normalized),3.47e-18,<1e-9,PASS
+graph.binarize.density,graph0 adjacency vs numpy top-k threshold,0,0 differing cells,PASS
+graph.binarize.density,graph1 adjacency vs numpy top-k threshold,0,0 differing cells,PASS
+graph.binarize.density,graph2 adjacency vs numpy top-k threshold,0,0 differing cells,PASS
+graph.louvain,"v2: reported Q = networkx modularity (30 graphs), max |Δ|",6.11e-16,,PASS
+graph.louvain,v2: true Q ≥ 0.9 × networkx Louvain best-of-10 (min over 30),0.925,,PASS
+graph.louvain,v1 (original): graph0 reported Q vs networkx modularity of same partition,0.0547,<1e-9,FAIL
+graph.louvain,v1 (original): graph0 TRUE Q of partition vs networkx Louvain best-of-10,0.891,ratio ≥0.9,FAIL
+graph.louvain,v1 (original): graph1 reported Q vs networkx modularity of same partition,0.0223,<1e-9,FAIL
+graph.louvain,v1 (original): graph1 TRUE Q of partition vs networkx Louvain best-of-10,0.8,ratio ≥0.9,FAIL
+graph.louvain,v1 (original): graph2 reported Q vs networkx modularity of same partition,0.0205,<1e-9,FAIL
+graph.louvain,v1 (original): graph2 TRUE Q of partition vs networkx Louvain best-of-10,0.785,ratio ≥0.9,FAIL
+graph.louvain,contract.test: v2 rejects negative weights,,,PASS
+graph.louvain,contract.test: v2 exact Q on two cliques,,,PASS
+neuro.hodgkin-huxley.rk4,RK4 dt=0.005 ms: interpolated spike times vs DOP853 events (1e-12),"7/7 spikes, max Δt=7.49e-06 ms","same count, Δt < 1% of dt (5e-05 ms)",PASS
+neuro.hodgkin-huxley.rk4,RK4 dt=0.01 ms: interpolated spike times vs DOP853 events (1e-12),"7/7 spikes, max Δt=1.67e-05 ms","same count, Δt < 1% of dt (0.0001 ms)",PASS
+neuro.hodgkin-huxley.rk4,RK4 dt=0.02 ms: interpolated spike times vs DOP853 events (1e-12),"7/7 spikes, max Δt=5.47e-05 ms","same count, Δt < 1% of dt (0.0002 ms)",PASS
+neuro.hodgkin-huxley.rk4,RK4 dt=0.05 ms: interpolated spike times vs DOP853 events (1e-12),"7/7 spikes, max Δt=2.85e-04 ms","same count, Δt < 1% of dt (0.0005 ms)",PASS
+neuro.hodgkin-huxley.rk4,dt=0.1 ms (outside guard) loses spikes — guard justified,2,≠ reference count,PASS
+neuro.hodgkin-huxley.rk4,rheobase behaviour: f(I=0)=0 and f increases with I,"[0, 0, 68.32467887402511, 86.46928610959343, 108.60711376597685]","f0=0, monotone ≥5 µA/cm²",PASS
+neuro.fI-curve,RK4 dt=0.005 ms: interpolated spike times vs DOP853 events (1e-12),"7/7 spikes, max Δt=7.49e-06 ms","same count, Δt < 1% of dt (5e-05 ms)",PASS
+neuro.fI-curve,RK4 dt=0.01 ms: interpolated spike times vs DOP853 events (1e-12),"7/7 spikes, max Δt=1.67e-05 ms","same count, Δt < 1% of dt (0.0001 ms)",PASS
+neuro.fI-curve,RK4 dt=0.02 ms: interpolated spike times vs DOP853 events (1e-12),"7/7 spikes, max Δt=5.47e-05 ms","same count, Δt < 1% of dt (0.0002 ms)",PASS
+neuro.fI-curve,RK4 dt=0.05 ms: interpolated spike times vs DOP853 events (1e-12),"7/7 spikes, max Δt=2.85e-04 ms","same count, Δt < 1% of dt (0.0005 ms)",PASS
+neuro.fI-curve,dt=0.1 ms (outside guard) loses spikes — guard justified,2,≠ reference count,PASS
+neuro.fI-curve,rheobase behaviour: f(I=0)=0 and f increases with I,"[0, 0, 68.32467887402511, 86.46928610959343, 108.60711376597685]","f0=0, monotone ≥5 µA/cm²",PASS
+dyn.kuramoto.network,"contract.test: only K changes (0 vs 80), mean r over 5 seeds rises by >0.2",,,PASS
+dyn.kuramoto.Kc,"formula vs Kuramoto mean-field theory (Gaussian g, σ in Hz)",0,<1e-12,PASS
+prov.journal.hashchain,hash chain valid before tamper,True,True,PASS
+prov.journal.hashchain,tamper of past event detected,False,False,PASS
+bus.events.topic,contract.test: topics/wildcard/unsubscribe/isolation/history≤300,,,PASS
+fortress.gate.ed25519,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+fortress.gate.ed25519,replay of 200 admitted requests,200/200,,PASS
+fortress.transaction,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+fortress.durable.sqlite,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+ops.recovery.hold,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+memory.governed,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+evolution.governed,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+access.sessions,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+budget.limits,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+business.intelligence,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+bridge.genesis.readonly,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+coordinator.unified,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+control.server,own suite node --test core/*.test.mjs (run in this session),157/157,,PASS
+ai.gateway.claude,contract.test (vm sandbox): unavailable without runtime,,,PASS
+ai.gateway.claude,contract.test (vm sandbox): timeout/busy/shape/fenced JSON/not_granted,,,PASS

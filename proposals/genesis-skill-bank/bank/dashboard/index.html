@@ -1,0 +1,281 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.skb{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.skb h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.skb h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.skb .lede{color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0;max-width:72ch}
+.skb .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm)}
+.skb .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.skb .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.skb .tile .lbl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.skb .tile .num{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:var(--cds-gap-xs)}
+.skb .tile .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs)}
+.skb .pipe{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);align-items:center;font-size:var(--cds-font-size-caption)}
+.skb .pipe span{padding:2px 8px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-panel)}
+.skb .pipe span.gate{border-color:var(--color-warn)}
+.skb .pipe i{color:var(--color-fg-muted);font-style:normal}
+.skb .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-md)}
+.skb .chart{position:relative;min-height:260px}
+.skb .chart svg{display:block;width:100%}
+.skb .chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.skb .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);color:var(--color-fg);max-width:260px;z-index:2}
+.skb .tw{overflow-x:auto}
+.skb table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.skb th,.skb td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.skb th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.skb td.n{text-align:right}
+.skb .b{display:inline-block;padding:1px 7px;border-radius:999px;font-size:var(--cds-font-size-caption);border:1px solid currentColor;white-space:nowrap}
+.skb .ok{color:var(--color-ok)}.skb .warn{color:var(--color-warn)}.skb .bad{color:var(--color-bad)}
+.skb .row{display:flex;gap:var(--cds-gap-sm);align-items:center;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.skb .err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.skb details summary{cursor:pointer;color:var(--color-fg-muted)}
+.skb code{font-size:.95em}
+</style>
+<div class="skb">
+  <header id="top">
+    <h1>GENESIS SKILL BANK</h1>
+    <p class="lede"><span data-draw="lede-total" data-source="summary" data-field="total" data-row="0">—</span> компонентов из прошлых разработок переведены в общий стандарт; <span data-draw="lede-verified" data-source="summary" data-field="verified" data-row="0">—</span> прошли независимые проверки, в рабочей инфраструктуре — <span data-draw="lede-prod" data-source="summary" data-field="production" data-row="0">—</span>: все ждут подписи владельца в FORTRESS.</p>
+  </header>
+
+  <section class="tiles" id="kpi">
+    <div class="card tile" id="kpi-total" data-embeddable><div class="lbl">Компонентов в банке</div><div class="num" data-draw="k-total" data-source="summary" data-field="total" data-row="0">—</div><div class="note">из них универсальных: <span data-draw="k-univ" data-source="summary" data-field="universal" data-row="0">—</span></div></div>
+    <div class="card tile" id="kpi-checks" data-embeddable><div class="lbl">Проверок пройдено (текущие версии)</div><div class="num"><span data-draw="k-pass" data-source="summary" data-field="pass" data-row="0">—</span> / <span data-draw="k-checks" data-source="summary" data-field="checks" data-row="0">—</span></div><div class="note">сверка с numpy, scipy, networkx и тестами; провалы исходного Louvain v1 видны в его испытаниях</div></div>
+    <div class="card tile" id="kpi-improved" data-embeddable><div class="lbl">Улучшений принято</div><div class="num" data-draw="k-adopt" data-source="summary" data-field="adopted" data-row="0">—</div><div class="note">отклонено замерами: <span data-draw="k-rej" data-source="summary" data-field="rejected" data-row="0">—</span></div></div>
+    <div class="card tile" id="kpi-hold" data-embeddable><div class="lbl">Ждут подписи владельца</div><div class="num warn" data-draw="k-hold" data-source="summary" data-field="hold" data-row="0">—</div><div class="note">FORTRESS без подписи владельца отвечает HOLD</div></div>
+  </section>
+
+  <section class="card" id="pipeline">
+    <h2>Конвейер переноса</h2>
+    <div class="pipe"><span>Источник и SHA-256</span><i>→</i><span>Извлечение без правок</span><i>→</i><span>Стандартный интерфейс</span><i>→</i><span>Независимые эталоны</span><i>→</i><span>Замеры: точность, скорость, память</span><i>→</i><span>Оригинал против улучшения</span><i>→</i><span>KILL CRITIC</span><i>→</i><span class="gate">FORTRESS: подпись верификатора + владельца</span><i>→</i><span>Рабочая инфраструктура</span></div>
+  </section>
+
+  <section class="card" id="engines-card" data-embeddable>
+    <h2>Где каждый компонент применим</h2>
+    <p class="sub">Совместимость компонентов с движками GENESIS. Наведите на клетку, чтобы увидеть пару.</p>
+    <div class="chart" data-draw="matrix" data-source="engines"></div>
+  </section>
+
+  <section class="card" id="compare-card" data-embeddable>
+    <h2>Оригинал против улучшения</h2>
+    <p class="sub">Улучшение принимается только при измеренном выигрыше. Зелёным отмечено то, что лучше.</p>
+    <div class="tw"><table data-source="comparisons" data-row-key="id,measure">
+      <thead><tr><th data-field="id">Компонент</th><th data-field="measure">Мера</th><th data-field="original">Оригинал</th><th data-field="improved">Улучшение</th><th data-field="verdict">Решение</th></tr></thead>
+      <tbody data-draw="compare"></tbody></table></div>
+    <details><summary>Почему так решено</summary><div data-draw="why" data-source="comparisons" data-field="why">—</div></details>
+  </section>
+
+  <section class="grid2">
+    <div class="card" id="bench-card" data-embeddable>
+      <h2>Скорость компонентов</h2>
+      <p class="sub">Медиана, мс; Node 22, 2 ядра. Время коммита растёт с длиной истории.</p>
+      <div class="chart" data-draw="bench" data-source="bench"></div>
+    </div>
+    <div class="card" id="status-card" data-embeddable>
+      <h2>Компоненты по слоям</h2>
+      <p class="sub">Откуда пришли компоненты банка.</p>
+      <div class="chart" data-draw="layers" data-source="entries"></div>
+    </div>
+  </section>
+
+  <section class="card" id="registry">
+    <h2>Реестр компонентов</h2>
+    <div class="row"><select class="dash-select" data-draw="layer-select" aria-label="Слой" data-source="entries"></select></div>
+    <div class="tw"><table data-source="entries" data-row-key="id">
+      <thead><tr><th data-field="id">Компонент</th><th data-field="layer">Слой</th><th data-field="kind">Тип</th><th data-field="version">Версия</th><th data-field="checks_pass">Проверки</th><th data-field="engines_count">Движков</th><th data-field="status">Статус</th><th data-field="source_sha256">SHA-256 источника</th></tr></thead>
+      <tbody data-draw="registry"></tbody></table></div>
+  </section>
+
+  <section class="card" id="checks">
+    <h2>Испытания компонента</h2>
+    <div class="row"><select class="dash-select" data-draw="check-select" aria-label="Компонент" data-source="entries"></select></div>
+    <div class="tw"><table data-source="checks" data-row-key="id,check">
+      <thead><tr><th data-field="check">Проверка</th><th data-field="value">Результат</th><th data-field="threshold">Порог</th><th data-field="verdict">Вердикт</th></tr></thead>
+      <tbody data-draw="checks"></tbody></table></div>
+    <p class="sub" data-draw="caveat">—</p>
+    <p class="sub">Развитие: <span data-draw="lineage">—</span></p>
+  </section>
+
+  <section class="card" id="audit" data-embeddable>
+    <h2>Что нашёл независимый рецензент</h2>
+    <p class="sub">Отдельный агент без контекста пытался опровергнуть результаты банка. Ниже его находки и то, что с ними сделано.</p>
+    <div class="tw"><table data-source="audit" data-row-key="n">
+      <thead><tr><th data-field="finding">Находка</th><th data-field="severity">Серьёзность</th><th data-field="critic">Вердикт рецензента</th><th data-field="fix">Что сделано</th><th data-field="status">Статус</th></tr></thead>
+      <tbody data-draw="audit"></tbody></table></div>
+  </section>
+
+  <section class="card" id="inventory">
+    <h2>Инвентарь, который не переносился</h2>
+    <p class="sub">Специфичные для приложений модули и архивы, на которые есть ссылки, но файлов в сессии нет.</p>
+    <div class="tw"><table data-source="inventory" data-row-key="unit">
+      <thead><tr><th data-field="unit">Единица</th><th data-field="purpose">Назначение</th><th data-field="status">Статус</th><th data-field="note">Заметка</th></tr></thead>
+      <tbody data-draw="inventory"></tbody></table></div>
+  </section>
+
+  <details id="rules"><summary>Правила банка</summary>
+    <p class="sub">Оригиналы не меняются и не удаляются: адаптеры только оборачивают их. Работающий компонент не переписывается без измеренного выигрыша. Непроверенное не попадает в рабочую инфраструктуру: каждая запись проходит гейт FORTRESS (Ed25519), где нужны подпись верификатора и отдельная подпись владельца. Медицинские модули переносятся только после рецензии.</p>
+  </details>
+</div>
+<script>
+dash.calc('summary', {
+  title: 'Сводка банка',
+  description: 'Счётчики по реестру: компоненты, проверки, улучшения, статусы FORTRESS',
+  inputs: ['entries', 'comparisons'],
+  fn: (entries, comparisons) => {
+    const verdicts = {};
+    for (const c of comparisons) verdicts[c.id] = c.verdict;
+    const v = Object.values(verdicts);
+    return [{
+      total: entries.length,
+      verified: entries.filter((e) => e.verdict === 'VERIFIED').length,
+      universal: entries.filter((e) => e.kind === 'universal').length,
+      pass: entries.reduce((s, e) => s + Number(e.checks_pass), 0),
+      checks: entries.reduce((s, e) => s + Number(e.checks_total), 0),
+      adopted: v.filter((x) => String(x).startsWith('ADOPT')).length,
+      rejected: v.filter((x) => x === 'KEEP ORIGINAL').length,
+      hold: entries.filter((e) => String(e.status).includes('HOLD')).length,
+      production: entries.filter((e) => e.status === 'PRODUCTION').length,
+    }];
+  },
+});
+const SKB = (window.SKB = window.SKB || { layer: '', comp: 'graph.louvain' });
+const fmtN = (x) => { const n = Number(x); if (!isFinite(n)) return String(x); if (n === 0) return '0'; const a = Math.abs(n); return a >= 1000 ? d3.format(',.0f')(n).replace(/,/g, ' ') : a >= 1 ? d3.format('.3~f')(n) : a >= 0.001 ? d3.format('.4~f')(n) : d3.format('.2~e')(n); };
+for (const [name, field] of [['lede-total', 'total'], ['lede-verified', 'verified'], ['lede-prod', 'production'], ['k-total', 'total'], ['k-univ', 'universal'], ['k-pass', 'pass'], ['k-checks', 'checks'], ['k-adopt', 'adopted'], ['k-rej', 'rejected'], ['k-hold', 'hold']]) {
+  dash.draw(name, (el) => { const s = dash.data('summary'); el.textContent = s.status === 'ok' && s.data[0] ? String(s.data[0][field]) : '—'; });
+}
+function tipIn(el) { let t = el.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); } return t; }
+function placeTip(el, t, ev) { const r = el.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12; t.hidden = false; const w = t.offsetWidth; if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12); t.style.left = x + 'px'; t.style.top = y + 'px'; }
+function failed(el, s, what) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'err'; p.textContent = s.status === 'error' ? 'Не удалось загрузить ' + what + '.' : '—'; el.appendChild(p); }
+
+dash.draw('matrix', (el) => {
+  const s = dash.data('engines');
+  if (s.status !== 'ok') return failed(el, s, 'карту движков');
+  el.replaceChildren();
+  const comps = [...new Set(s.data.map((d) => d.id))], engs = [...new Set(s.data.map((d) => d.engine))];
+  const cnt = {}; s.data.forEach((d) => { cnt[d.engine] = (cnt[d.engine] || 0) + 1; });
+  engs.sort((a, b) => cnt[b] - cnt[a]);
+  const has = new Set(s.data.map((d) => d.id + '|' + d.engine));
+  const W = el.clientWidth || 600, svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Матрица: компоненты по строкам, движки GENESIS по столбцам');
+  const meas = svg.append('text').text(comps.reduce((a, b) => (a.length > b.length ? a : b)));
+  const lw = Math.min(meas.node().getComputedTextLength() + 10, W * 0.45); meas.remove();
+  const cellW = Math.max(10, (W - lw - 4) / engs.length), cellH = 16, top = 110;
+  svg.attr('viewBox', `0 0 ${W} ${top + comps.length * cellH + 4}`).attr('height', top + comps.length * cellH + 4);
+  svg.selectAll('text.e').data(engs).join('text').attr('class', 'e').attr('transform', (d, i) => `translate(${lw + i * cellW + cellW / 2},${top - 6}) rotate(-50)`).text((d) => (d.length > 22 ? d.slice(0, 21) + '…' : d));
+  svg.selectAll('text.c').data(comps).join('text').attr('class', 'c').attr('x', lw - 6).attr('y', (d, i) => top + i * cellH + cellH * 0.7).attr('text-anchor', 'end').text((d) => d);
+  const tip = tipIn(el);
+  const cells = []; comps.forEach((c, i) => engs.forEach((e, j) => cells.push({ c, e, i, j, on: has.has(c + '|' + e) })));
+  svg.selectAll('rect').data(cells).join('rect').attr('x', (d) => lw + d.j * cellW + 1).attr('y', (d) => top + d.i * cellH + 1).attr('width', cellW - 2).attr('height', cellH - 2).attr('rx', 2)
+    .style('fill', (d) => (d.on ? dash.colors[0] : 'var(--cds-chart-grid)')).style('opacity', (d) => (d.on ? 0.9 : 0.35))
+    .on('pointermove', (ev, d) => { tip.textContent = d.c + ' × ' + d.e + (d.on ? ': применим' : ': не назначен'); placeTip(el, tip, ev); })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+
+dash.draw('compare', (tb) => {
+  const s = dash.data('comparisons'); tb.replaceChildren();
+  if (s.status !== 'ok') { if (s.status === 'error') { const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.className = 'err'; td.textContent = 'Не удалось загрузить сравнение.'; } return; }
+  for (const r of s.data) {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.id) + ',' + encodeURIComponent(r.measure);
+    const o = Number(r.original), v = Number(r.improved), better = r.better === 'выше' ? v > o : v < o, worse = r.better === 'выше' ? v < o : v > o;
+    const cells = [r.id, r.measure, fmtN(r.original), fmtN(r.improved)];
+    cells.forEach((t, i) => { const td = tr.insertCell(); td.textContent = t; if (i >= 2) td.className = 'n'; if (i === 3) td.classList.add(better ? 'ok' : worse ? 'bad' : 'warn'); });
+    const td = tr.insertCell(), b = document.createElement('span'); b.className = 'b ' + (String(r.verdict).startsWith('ADOPT') ? 'ok' : 'warn'); b.textContent = String(r.verdict).startsWith('ADOPT') ? 'принято' : 'оставлен оригинал'; td.appendChild(b);
+  }
+});
+dash.draw('why', (el) => {
+  const s = dash.data('comparisons'); el.replaceChildren();
+  if (s.status !== 'ok') { el.textContent = '—'; return; }
+  const seen = new Set();
+  for (const r of s.data) { if (seen.has(r.id)) continue; seen.add(r.id); const p = document.createElement('p'); p.className = 'sub'; const b = document.createElement('b'); b.textContent = r.id + ': '; p.append(b, document.createTextNode(r.why)); el.appendChild(p); }
+});
+
+dash.draw('bench', (el) => {
+  const s = dash.data('bench');
+  if (s.status !== 'ok') return failed(el, s, 'замеры');
+  el.replaceChildren();
+  const rows = s.data.filter((d) => d.unit === 'мс').map((d) => ({ ...d, value: Number(d.value), label: d.measure }));
+  const W = el.clientWidth || 400, svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Горизонтальные столбцы: время операций в миллисекундах');
+  const meas = svg.append('text'); let lw = 0; rows.forEach((r) => { meas.text(r.label); lw = Math.max(lw, meas.node().getComputedTextLength()); }); meas.remove();
+  lw = Math.min(lw + 8, W * 0.55);
+  const bh = 20, H = rows.length * bh + 24, x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.value) * 1.15]).range([lw, W - 8]);
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  const tip = tipIn(el);
+  const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (d, i) => `translate(0,${i * bh})`);
+  g.append('text').attr('x', lw - 6).attr('y', bh * 0.65).attr('text-anchor', 'end').text((d) => d.label);
+  g.append('rect').attr('x', lw).attr('y', 3).attr('height', bh - 6).attr('width', (d) => Math.max(1, x(d.value) - lw)).style('fill', (d) => dash.colors[d.component.startsWith('fortress') ? 1 : 0])
+    .on('pointermove', (ev, d) => { tip.textContent = d.component + ' — ' + d.measure + ': ' + fmtN(d.value) + ' мс'; placeTip(el, tip, ev); }).on('pointerleave', () => { tip.hidden = true; });
+  g.append('text').attr('x', (d) => x(d.value) + 4).attr('y', bh * 0.65).text((d) => fmtN(d.value));
+});
+
+dash.draw('layers', (el) => {
+  const s = dash.data('entries');
+  if (s.status !== 'ok') return failed(el, s, 'реестр');
+  el.replaceChildren();
+  const roll = d3.rollups(s.data, (v) => ({ u: v.filter((e) => e.kind === 'universal').length, a: v.filter((e) => e.kind !== 'universal').length }), (e) => e.layer).sort((a, b) => b[1].u + b[1].a - (a[1].u + a[1].a));
+  const W = el.clientWidth || 400, svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Столбцы: число компонентов по слоям, универсальные и специфичные');
+  const meas = svg.append('text'); let lw = 0; roll.forEach((r) => { meas.text(r[0]); lw = Math.max(lw, meas.node().getComputedTextLength()); }); meas.remove();
+  lw = Math.min(lw + 8, W * 0.55);
+  const bh = 26, H = roll.length * bh + 34, x = d3.scaleLinear().domain([0, d3.max(roll, (r) => r[1].u + r[1].a)]).range([lw, W - 24]);
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  const tip = tipIn(el);
+  roll.forEach(([layer, c], i) => {
+    const y = i * bh;
+    svg.append('text').attr('x', lw - 6).attr('y', y + bh * 0.62).attr('text-anchor', 'end').text(layer);
+    const seg = [{ k: 'универсальные', n: c.u, x0: 0, col: dash.colors[0] }, { k: 'специфичные', n: c.a, x0: c.u, col: dash.colors[2] }];
+    seg.forEach((sg) => { if (!sg.n) return; svg.append('rect').attr('x', x(sg.x0)).attr('y', y + 4).attr('height', bh - 8).attr('width', x(sg.x0 + sg.n) - x(sg.x0)).style('fill', sg.col)
+      .on('pointermove', (ev) => { tip.textContent = layer + ': ' + sg.k + ' — ' + sg.n; placeTip(el, tip, ev); }).on('pointerleave', () => { tip.hidden = true; }); });
+    svg.append('text').attr('x', x(c.u + c.a) + 4).attr('y', y + bh * 0.62).text(c.u + c.a);
+  });
+  const ly = roll.length * bh + 16; [['универсальные', 0], ['специфичные', 2]].forEach(([t, ci], k) => { svg.append('rect').attr('x', lw + k * 120).attr('y', ly - 9).attr('width', 10).attr('height', 10).style('fill', dash.colors[ci]); svg.append('text').attr('x', lw + k * 120 + 14).attr('y', ly).text(t); });
+});
+
+dash.draw('layer-select', (sel) => {
+  const s = dash.data('entries'); const layers = s.status === 'ok' ? [...new Set(s.data.map((e) => e.layer))] : [];
+  sel.replaceChildren(new Option('Все слои', ''), ...layers.map((l) => new Option(l, l))); sel.value = SKB.layer;
+  sel.onchange = () => { SKB.layer = sel.value; dash.draw('registry'); };
+});
+dash.draw('registry', (tb) => {
+  const s = dash.data('entries'); tb.replaceChildren();
+  if (s.status !== 'ok') { if (s.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'err'; td.textContent = 'Не удалось загрузить реестр.'; } return; }
+  for (const e of s.data.filter((r) => !SKB.layer || r.layer === SKB.layer)) {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(e.id); tr.style.cursor = 'pointer'; tr.tabIndex = 0;
+    tr.onclick = () => { SKB.comp = e.id; dash.draw('check-select'); dash.draw('checks'); dash.draw('caveat'); dash.draw('lineage'); const t = document.getElementById('checks'); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    [e.id, e.layer, e.kind === 'universal' ? 'универсальный' : 'специфичный', e.version].forEach((t) => { tr.insertCell().textContent = t; });
+    const c = tr.insertCell(); c.className = 'n ' + (Number(e.checks_pass) === Number(e.checks_total) ? 'ok' : 'bad'); c.textContent = e.checks_pass + '/' + e.checks_total;
+    const n = tr.insertCell(); n.className = 'n'; n.textContent = e.engines_count;
+    const st = tr.insertCell(), b = document.createElement('span'); b.className = 'b ' + (e.status === 'PRODUCTION' ? 'ok' : String(e.status).includes('HOLD') ? 'warn' : 'bad'); b.textContent = String(e.status).includes('HOLD') ? 'проверен · HOLD' : e.status; st.appendChild(b);
+    const sh = tr.insertCell(), code = document.createElement('code'); code.textContent = e.source_sha256; sh.appendChild(code);
+  }
+});
+dash.draw('check-select', (sel) => {
+  const s = dash.data('entries'); const ids = s.status === 'ok' ? s.data.map((e) => e.id) : [];
+  sel.replaceChildren(...ids.map((i) => new Option(i, i))); if (ids.includes(SKB.comp)) sel.value = SKB.comp;
+  sel.onchange = () => { SKB.comp = sel.value; dash.draw('checks'); dash.draw('caveat'); dash.draw('lineage'); };
+});
+dash.draw('checks', (tb) => {
+  const s = dash.data('checks'); tb.replaceChildren();
+  if (s.status !== 'ok') { if (s.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 4; td.className = 'err'; td.textContent = 'Не удалось загрузить испытания.'; } return; }
+  for (const c of s.data.filter((r) => r.id === SKB.comp)) {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(c.id) + ',' + encodeURIComponent(c.check);
+    [c.check, c.value, c.threshold].forEach((t) => { tr.insertCell().textContent = t; });
+    const td = tr.insertCell(), b = document.createElement('span'); b.className = 'b ' + (c.verdict === 'PASS' ? 'ok' : 'bad'); b.textContent = c.verdict; td.appendChild(b);
+  }
+});
+dash.draw('caveat', (el) => { const s = dash.data('entries'); const e = s.status === 'ok' ? s.data.find((r) => r.id === SKB.comp) : null; el.textContent = e && e.caveat ? 'Оговорка: ' + e.caveat : ''; el.hidden = !(e && e.caveat); });
+dash.draw('lineage', (el) => { const s = dash.data('entries'); const e = s.status === 'ok' ? s.data.find((r) => r.id === SKB.comp) : null; el.textContent = e ? e.lineage : '—'; });
+dash.draw('inventory', (tb) => {
+  const s = dash.data('inventory'); tb.replaceChildren();
+  if (s.status !== 'ok') { if (s.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 4; td.className = 'err'; td.textContent = 'Не удалось загрузить инвентарь.'; } return; }
+  for (const r of s.data) { const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.unit); [r.unit, r.purpose, r.status, r.note].forEach((t) => { tr.insertCell().textContent = t; }); }
+});
+dash.draw('audit', (tb) => {
+  const s = dash.data('audit'); tb.replaceChildren();
+  if (s.status !== 'ok') { if (s.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.className = 'err'; td.textContent = 'Не удалось загрузить находки.'; } return; }
+  for (const r of s.data) {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(String(r.n));
+    tr.insertCell().textContent = r.finding;
+    const sv = tr.insertCell(), b = document.createElement('span'); b.className = 'b ' + (r.severity === 'critical' ? 'bad' : r.severity === 'major' ? 'warn' : ''); b.textContent = r.severity; sv.appendChild(b);
+    tr.insertCell().textContent = r.critic; tr.insertCell().textContent = r.fix;
+    const st = tr.insertCell(), b2 = document.createElement('span'); b2.className = 'b ' + (r.status === 'задокументировано' ? 'warn' : 'ok'); b2.textContent = r.status; st.appendChild(b2);
+  }
+});
+</script>

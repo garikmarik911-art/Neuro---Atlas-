@@ -1,0 +1,86 @@
+{
+ "louvain": {
+  "graphs": 30,
+  "reported_Q_abs_error_orig_mean": 0.022549603974464618,
+  "reported_Q_abs_error_v2_max": 6.106226635438361e-16,
+  "true_Q_ratio_to_networkx_best_orig_mean": 0.8493758963221584,
+  "true_Q_ratio_v2_mean": 0.9782723016611252,
+  "true_Q_ratio_orig_min": 0.7721305016820408,
+  "true_Q_ratio_v2_min": 0.9246929308918328,
+  "v2_better": 30,
+  "v2_worse": 0,
+  "sign_test_p": 1.862645149230957e-09
+ },
+ "fft": [
+  {
+   "n": 2048,
+   "rel_err_orig": 1.1694156478107096e-14,
+   "rel_err_v2": 5.845675445261744e-16,
+   "ms_orig": 0.06365300004836172,
+   "ms_v2": 0.07455699995625764
+  },
+  {
+   "n": 16384,
+   "rel_err_orig": 2.2506543516126419e-13,
+   "rel_err_v2": 7.296750190011122e-16,
+   "ms_orig": 0.6951729999855161,
+   "ms_v2": 0.8213390000164509
+  },
+  {
+   "n": 65536,
+   "rel_err_orig": 8.756493011872695e-13,
+   "rel_err_v2": 8.692237844584181e-16,
+   "ms_orig": 3.235160000040196,
+   "ms_v2": 3.3374990000156686
+  }
+ ],
+ "lzc": {
+  "orig_sd_same_input": 0.013228242731929896,
+  "v2_sd_same_seed": 0,
+  "v2_sd_across_seeds": 0.005220200021763825,
+  "orig_mean": 1.0064111238436748,
+  "v2_mean": 1.0048160202691605,
+  "speed": {
+   "orig": {
+    "median_ms": 3.0639299999456853,
+    "p95_ms": 3.243813000037335
+   },
+   "v2": {
+    "median_ms": 12.165084999985993,
+    "p95_ms": 14.089547000010498
+   }
+  }
+ },
+ "louvain_speed": {
+  "orig": {
+   "median_ms": 0.1974400000181049,
+   "p95_ms": 0.7000669999979436
+  },
+  "v2": {
+   "median_ms": 0.48499999998603016,
+   "p95_ms": 1.606298000086099
+  },
+  "orig_mem": {
+   "heap_delta_kb": 462,
+   "keep": true
+  },
+  "v2_mem": {
+   "heap_delta_kb": 1451,
+   "keep": true
+  }
+ },
+ "hh_speed": {
+  "median_ms": 4.181457999977283,
+  "p95_ms": 16.459031999926083,
+  "note": "5000 RK4 steps (100 ms simulated)"
+ },
+ "kuramoto_speed": {
+  "median_ms": 8.304734999896027,
+  "p95_ms": 16.889477999997325,
+  "note": "1000 Euler\u2013Maruyama steps, 51 oscillators"
+ },
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux"
+ }
+}

@@ -1,0 +1,2289 @@
+{
+ "name": "GENESIS SKILL BANK",
+ "version": "1.0.0",
+ "built": "2026-12-17T00:23:59.919Z",
+ "interface": "adapters/skill_interface.mjs (standard component interface v1)",
+ "sources": {
+  "index.html": {
+   "repo": "garikmarik911-art/Neuro---Atlas-",
+   "commit": "25b284d",
+   "sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+  },
+  "BrainTripleView_v193.html": {
+   "repo": "garikmarik911-art/Neuro---Atlas-",
+   "commit": "25b284d",
+   "sha256": "22ce3ac525888bb55c62851931dd63b131f7ce9e9d9afe41c40f2aa95f1b0ae3"
+  },
+  "zips": [
+   {
+    "name": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip",
+    "sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   {
+    "name": "NEURO_ATLAS_2070_v33_COMPACT_CORE.zip",
+    "sha256": "6287ce8d5d70ccacae6decf90a2f9d531603fa82c8d0765bd7d207a8a3295000"
+   },
+   {
+    "name": "NEURO_ATLAS_2070_LOCAL_SERVER.zip",
+    "sha256": "49284bdd198f9b3231d9db041bb7daaddc2e5de17c9bd82f00ae851b7c1c0591"
+   }
+  ]
+ },
+ "engines": [
+  "NEURO ATLAS",
+  "NEURAL CORE (физиология/симуляция)",
+  "GENESIS CORE (анализ, гипотезы)",
+  "FORTRESS CORE",
+  "SCIENTIFIC MEMORY",
+  "DISCOVERY ENGINE",
+  "AI AUTO-LOOP",
+  "MASTER AI",
+  "Kraken bot / трейдинг",
+  "MASTER AI Academy"
+ ],
+ "entries": [
+  {
+   "id": "math.fft.radix2",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "{re:number[2^k], im?:number[]}",
+    "out": "{re,im}"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "Kraken bot / трейдинг",
+    "AI AUTO-LOOP"
+   ],
+   "checks": [
+    {
+     "skill": "fft",
+     "check": "radix-2 N=8 max rel error vs numpy",
+     "value": 2.2543938823884854e-16,
+     "threshold": "<1e-9",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "fft",
+     "check": "radix-2 N=256 max rel error vs numpy",
+     "value": 1.9783151103178008e-15,
+     "threshold": "<1e-9",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "fft",
+     "check": "radix-2 N=4096 max rel error vs numpy",
+     "value": 3.692873000001791e-14,
+     "threshold": "<1e-9",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "fft",
+     "check": "radix-2 N=65536 max rel error vs numpy",
+     "value": 8.756493011872695e-13,
+     "threshold": "<1e-9",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {
+    "fft_ms": [
+     {
+      "n": 2048,
+      "ms": 0.06365300004836172
+     },
+     {
+      "n": 16384,
+      "ms": 0.6951729999855161
+     },
+     {
+      "n": 65536,
+      "ms": 3.235160000040196
+     }
+    ]
+   },
+   "comparison": {
+    "metric": "accuracy vs numpy & speed",
+    "original": [
+     {
+      "n": 2048,
+      "rel_err": 1.1694156478107096e-14,
+      "ms": 0.06365300004836172
+     },
+     {
+      "n": 16384,
+      "rel_err": 2.2506543516126419e-13,
+      "ms": 0.6951729999855161
+     },
+     {
+      "n": 65536,
+      "rel_err": 8.756493011872695e-13,
+      "ms": 3.235160000040196
+     }
+    ],
+    "improved": [
+     {
+      "n": 2048,
+      "rel_err": 5.845675445261744e-16,
+      "ms": 0.07455699995625764
+     },
+     {
+      "n": 16384,
+      "rel_err": 7.296750190011122e-16,
+      "ms": 0.8213390000164509
+     },
+     {
+      "n": 65536,
+      "rel_err": 8.692237844584181e-16,
+      "ms": 3.3374990000156686
+     }
+    ],
+    "verdict": "KEEP ORIGINAL",
+    "why": "Table twiddles are ×20 (N=2048) to ×1000 (N=65536) more accurate, but 8–20 % slower; the original error (1e-14…1e-12) is far below what a PSD display needs. No justification to replace a working component."
+   },
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original kept; v2 candidate rejected by measurement"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "signal.psd.hann",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [
+    "math.fft.radix2"
+   ],
+   "io": {
+    "in": "{x:number[2^k], fs}",
+    "out": "Float64Array one-sided density (no Nyquist bin)"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "Kraken bot / трейдинг",
+    "DISCOVERY ENGINE"
+   ],
+   "checks": [
+    {
+     "skill": "psd",
+     "check": "Hann periodogram vs scipy (density, one-sided), max rel err",
+     "value": 2.206495606346068e-15,
+     "threshold": "<1e-9",
+     "verdict": "PASS",
+     "note": "Nyquist bin omitted by design"
+    },
+    {
+     "skill": "psd",
+     "check": "peak frequency of 10 Hz test tone",
+     "value": 10.009765625,
+     "threshold": "10±0.13 Hz",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {
+    "fft_ms": [
+     {
+      "n": 2048,
+      "ms": 0.06365300004836172
+     },
+     {
+      "n": 16384,
+      "ms": 0.6951729999855161
+     },
+     {
+      "n": 65536,
+      "ms": 3.235160000040196
+     }
+    ]
+   },
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "signal.bandpower.eeg",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [
+    "signal.psd.hann"
+   ],
+   "io": {
+    "in": "{P, fs, n}",
+    "out": "[δ,θ,α,β,γ] power"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)"
+   ],
+   "checks": [
+    {
+     "skill": "bandPower",
+     "check": "alpha share for 10 Hz tone",
+     "value": 0.799,
+     "threshold": ">0.6",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "complexity.lz76",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "bits:0/1[]",
+    "out": "int phrase count"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "Kraken bot / трейдинг",
+    "DISCOVERY ENGINE"
+   ],
+   "checks": [
+    {
+     "skill": "lz76",
+     "check": "8 sequences vs textbook LZ76",
+     "value": "mismatches: 0",
+     "threshold": "0",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "skill": "lz76",
+     "check": "Kaspar–Schuster 1987 worked example 0001101001000101",
+     "value": 6,
+     "threshold": 6,
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "complexity.lzc.normalized",
+   "version": "2.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "improved": "adapters/na_math_improved.mjs#lzc",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [
+    "complexity.lz76",
+    "rand.mulberry"
+   ],
+   "io": {
+    "in": "{bits, seed, reps=8}",
+    "out": "LZc / mean(LZc of shuffles)"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "Kraken bot / трейдинг",
+    "DISCOVERY ENGINE"
+   ],
+   "checks": [
+    {
+     "check": "deterministic with same seed (sd over 50 calls)",
+     "value": 0,
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": {
+    "metric": "reproducibility & estimator spread (2048 bits, 50 calls)",
+    "original": {
+     "sd_same_input": 0.013228242731929896,
+     "deterministic": false,
+     "median_ms": 3.0639299999456853
+    },
+    "improved": {
+     "sd_same_seed": 0,
+     "sd_across_seeds": 0.005220200021763825,
+     "deterministic": true,
+     "median_ms": 12.165084999985993
+    },
+    "verdict": "ADOPT v2 (reps configurable)",
+    "why": "v1 used Math.random → same input gives different LZc, breaking the engine's replay journal. v2 seeded: identical results; with reps=8 spread ×2.5 lower at ×4.0 cost; reps=1 keeps v1 cost."
+   },
+   "caveat": "reps>1 ≈1 % lower than v1 for len≈64 (ratio-to-mean); negligible at len≥2048. reps=1 = v1 distribution, seeded.",
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original lzc, single Math.random shuffle"
+    },
+    {
+     "v": "2.0.0",
+     "what": "seeded, averaged surrogates"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "stats.pearson",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "{a,b}",
+    "out": "r"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "GENESIS CORE (анализ, гипотезы)",
+    "Kraken bot / трейдинг",
+    "AI AUTO-LOOP",
+    "DISCOVERY ENGINE"
+   ],
+   "checks": [
+    {
+     "skill": "pearson",
+     "check": "vs numpy corrcoef",
+     "value": 3.3306690738754696e-16,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "rand.mulberry",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "{seed, n}",
+    "out": "number[n] in [0,1)"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "AI AUTO-LOOP",
+    "GENESIS CORE (анализ, гипотезы)",
+    "Kraken bot / трейдинг",
+    "MASTER AI Academy"
+   ],
+   "checks": [
+    {
+     "skill": "rng",
+     "check": "KS vs U(0,1), n=20000 (p-value)",
+     "value": 0.7284,
+     "threshold": ">0.01",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "rng",
+     "check": "same seed → same value",
+     "value": [
+      0.6011037519201636,
+      0.6011037519201636
+     ],
+     "threshold": "equal",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "rng",
+     "check": "lag-1 autocorrelation",
+     "value": -0.00957,
+     "threshold": "|r|<0.03",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "rand.gauss.boxmuller",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [
+    "rand.mulberry"
+   ],
+   "io": {
+    "in": "{seed,n}",
+    "out": "N(0,1)[]"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "AI AUTO-LOOP",
+    "Kraken bot / трейдинг"
+   ],
+   "checks": [
+    {
+     "skill": "gauss",
+     "check": "KS vs N(0,1) (p-value)",
+     "value": 0.9074,
+     "threshold": ">0.01",
+     "verdict": "PASS",
+     "note": "mean=-0.0056 sd=1.0011"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "hash.fnv1a32",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "string",
+    "out": "hex8"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "AI AUTO-LOOP",
+    "SCIENTIFIC MEMORY"
+   ],
+   "checks": [
+    {
+     "skill": "fnv1a",
+     "check": "test vectors \"\", \"a\", \"foobar\"",
+     "value": [
+      "811c9dc5",
+      "e40c292c",
+      "bf9cf968"
+     ],
+     "threshold": [
+      "811c9dc5",
+      "e40c292c",
+      "bf9cf968"
+     ],
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "graph.metrics",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "{A:0/1 n×n, n, alive}",
+    "out": "{deg,kbar,C,Cl,L,E,BC,sigma}"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "DISCOVERY ENGINE",
+    "GENESIS CORE (анализ, гипотезы)"
+   ],
+   "checks": [
+    {
+     "skill": "graphMetrics",
+     "check": "graph0 n=20 mean clustering vs networkx",
+     "value": 2.7755575615628914e-17,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph0 global efficiency vs networkx",
+     "value": 1.1102230246251565e-16,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph0 char. path length vs networkx",
+     "value": 0,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph0 betweenness vs networkx (normalized)",
+     "value": 1.3877787807814457e-17,
+     "threshold": "<1e-9",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph1 n=51 mean clustering vs networkx",
+     "value": 0,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph1 global efficiency vs networkx",
+     "value": 3.3306690738754696e-16,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph1 char. path length vs networkx",
+     "value": 0,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph1 betweenness vs networkx (normalized)",
+     "value": 1.3877787807814457e-17,
+     "threshold": "<1e-9",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph2 n=51 mean clustering vs networkx",
+     "value": 1.1102230246251565e-16,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph2 global efficiency vs networkx",
+     "value": 0,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph2 char. path length vs networkx",
+     "value": 0,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "graphMetrics",
+     "check": "graph2 betweenness vs networkx (normalized)",
+     "value": 3.469446951953614e-18,
+     "threshold": "<1e-9",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "graph.binarize.density",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "{W,n,alive,density}",
+    "out": "Uint8Array adjacency"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)"
+   ],
+   "checks": [
+    {
+     "skill": "binarize",
+     "check": "graph0 adjacency vs numpy top-k threshold",
+     "value": 0,
+     "threshold": "0 differing cells",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "binarize",
+     "check": "graph1 adjacency vs numpy top-k threshold",
+     "value": 0,
+     "threshold": "0 differing cells",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "binarize",
+     "check": "graph2 adjacency vs numpy top-k threshold",
+     "value": 0,
+     "threshold": "0 differing cells",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "graph.louvain",
+   "version": "2.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "improved": "adapters/na_math_improved.mjs#louvain",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [
+    "rand.mulberry"
+   ],
+   "io": {
+    "in": "{W (≥0),n,alive,seed}",
+    "out": "{com,Q,n}"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "DISCOVERY ENGINE",
+    "GENESIS CORE (анализ, гипотезы)",
+    "MASTER AI"
+   ],
+   "checks": [
+    {
+     "check": "v2: reported Q = networkx modularity (30 graphs), max |Δ|",
+     "value": 6.106226635438361e-16,
+     "verdict": "PASS"
+    },
+    {
+     "check": "v2: true Q ≥ 0.9 × networkx Louvain best-of-10 (min over 30)",
+     "value": 0.9246929308918328,
+     "verdict": "PASS"
+    },
+    {
+     "skill": "louvain",
+     "check": "v1 (original): graph0 reported Q vs networkx modularity of same partition",
+     "value": 0.054714003628056285,
+     "threshold": "<1e-9",
+     "verdict": "FAIL",
+     "note": ""
+    },
+    {
+     "skill": "louvain",
+     "check": "v1 (original): graph0 TRUE Q of partition vs networkx Louvain best-of-10",
+     "value": 0.8913,
+     "threshold": "ratio ≥0.9",
+     "verdict": "FAIL",
+     "note": "single-level local moving only (no aggregation phase)"
+    },
+    {
+     "skill": "louvain",
+     "check": "v1 (original): graph1 reported Q vs networkx modularity of same partition",
+     "value": 0.022323617380113847,
+     "threshold": "<1e-9",
+     "verdict": "FAIL",
+     "note": ""
+    },
+    {
+     "skill": "louvain",
+     "check": "v1 (original): graph1 TRUE Q of partition vs networkx Louvain best-of-10",
+     "value": 0.8001,
+     "threshold": "ratio ≥0.9",
+     "verdict": "FAIL",
+     "note": "single-level local moving only (no aggregation phase)"
+    },
+    {
+     "skill": "louvain",
+     "check": "v1 (original): graph2 reported Q vs networkx modularity of same partition",
+     "value": 0.020520597380097233,
+     "threshold": "<1e-9",
+     "verdict": "FAIL",
+     "note": ""
+    },
+    {
+     "skill": "louvain",
+     "check": "v1 (original): graph2 TRUE Q of partition vs networkx Louvain best-of-10",
+     "value": 0.7849,
+     "threshold": "ratio ≥0.9",
+     "verdict": "FAIL",
+     "note": "single-level local moving only (no aggregation phase)"
+    },
+    {
+     "check": "contract.test: v2 rejects negative weights",
+     "verdict": "PASS"
+    },
+    {
+     "check": "contract.test: v2 exact Q on two cliques",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": {
+    "metric": "modularity Q (30 random 51-node weighted graphs)",
+    "original": {
+     "reported_Q_inflation_mean": 0.022549603974464618,
+     "true_Q_vs_nx_best": 0.8493758963221584,
+     "median_ms": 0.1974400000181049,
+     "heap_kb": 462
+    },
+    "improved": {
+     "reported_Q_error": 6.106226635438361e-16,
+     "true_Q_vs_nx_best": 0.9782723016611252,
+     "median_ms": 0.48499999998603016,
+     "heap_kb": 1451
+    },
+    "wins": "30/30 better, 0 worse; sign test p=1.86e-9",
+    "verdict": "ADOPT v2",
+    "why": "v1 Q omitted the i=j null-model term Σk²/(2m)² (shown on screen inflated by ~0.02); v1 lacked aggregation phase. Cost +0.18 ms per call — negligible at 51 nodes."
+   },
+   "caveat": "Non-negative weights only (throws otherwise); self-loops ignored.",
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original (index.html), local moving only, Q inflated"
+    },
+    {
+     "v": "2.0.0",
+     "what": "two-phase Louvain + exact Newman Q"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "neuro.hodgkin-huxley.rk4",
+   "version": "1.0.1",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "{I µA/cm², T ms, dt ms}",
+    "out": "{spikes:t[], V:number[]}"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)"
+   ],
+   "checks": [
+    {
+     "skill": "HH",
+     "check": "RK4 dt=0.005 ms: interpolated spike times vs DOP853 events (1e-12)",
+     "value": "7/7 spikes, max Δt=7.49e-06 ms",
+     "threshold": "same count, Δt < 1% of dt (5e-05 ms)",
+     "verdict": "PASS",
+     "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+    },
+    {
+     "skill": "HH",
+     "check": "RK4 dt=0.01 ms: interpolated spike times vs DOP853 events (1e-12)",
+     "value": "7/7 spikes, max Δt=1.67e-05 ms",
+     "threshold": "same count, Δt < 1% of dt (0.0001 ms)",
+     "verdict": "PASS",
+     "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+    },
+    {
+     "skill": "HH",
+     "check": "RK4 dt=0.02 ms: interpolated spike times vs DOP853 events (1e-12)",
+     "value": "7/7 spikes, max Δt=5.47e-05 ms",
+     "threshold": "same count, Δt < 1% of dt (0.0002 ms)",
+     "verdict": "PASS",
+     "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+    },
+    {
+     "skill": "HH",
+     "check": "RK4 dt=0.05 ms: interpolated spike times vs DOP853 events (1e-12)",
+     "value": "7/7 spikes, max Δt=2.85e-04 ms",
+     "threshold": "same count, Δt < 1% of dt (0.0005 ms)",
+     "verdict": "PASS",
+     "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+    },
+    {
+     "skill": "HH",
+     "check": "dt=0.1 ms (outside guard) loses spikes — guard justified",
+     "value": 2,
+     "threshold": "≠ reference count",
+     "verdict": "PASS",
+     "note": "adapter rejects dt > 0.05"
+    },
+    {
+     "skill": "HH",
+     "check": "rheobase behaviour: f(I=0)=0 and f increases with I",
+     "value": [
+      0,
+      0,
+      68.32467887402511,
+      86.46928610959343,
+      108.60711376597685
+     ],
+     "threshold": "f0=0, monotone ≥5 µA/cm²",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {
+    "ms_per_100ms_sim": 4.181457999977283,
+    "spike_timing": [
+     {
+      "dt": 0.005,
+      "spikes": 7,
+      "ref_spikes": 7,
+      "max_spike_time_err_ms": 0.000007485831874598503
+     },
+     {
+      "dt": 0.01,
+      "spikes": 7,
+      "ref_spikes": 7,
+      "max_spike_time_err_ms": 0.000016737776564745843
+     },
+     {
+      "dt": 0.02,
+      "spikes": 7,
+      "ref_spikes": 7,
+      "max_spike_time_err_ms": 0.000054703802526034906
+     },
+     {
+      "dt": 0.05,
+      "spikes": 7,
+      "ref_spikes": 7,
+      "max_spike_time_err_ms": 0.00028505716979054796
+     }
+    ]
+   },
+   "comparison": null,
+   "caveat": "dt ≤ 0.05 ms enforced: at dt=0.1 RK4 gives 2 spikes instead of 7 (I=10, 100 ms). Spike times from step crossings are quantised to dt; adapter interpolates the 0 mV crossing.",
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original RK4 unchanged"
+    },
+    {
+     "v": "1.0.1",
+     "what": "adapter: dt guard ≤0.05 ms + interpolated spike times (after KILL CRITIC)"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "neuro.fI-curve",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [
+    "neuro.hodgkin-huxley.rk4"
+   ],
+   "io": {
+    "in": "{I:number[], T}",
+    "out": "Hz[]"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)"
+   ],
+   "checks": [
+    {
+     "skill": "HH",
+     "check": "RK4 dt=0.005 ms: interpolated spike times vs DOP853 events (1e-12)",
+     "value": "7/7 spikes, max Δt=7.49e-06 ms",
+     "threshold": "same count, Δt < 1% of dt (5e-05 ms)",
+     "verdict": "PASS",
+     "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+    },
+    {
+     "skill": "HH",
+     "check": "RK4 dt=0.01 ms: interpolated spike times vs DOP853 events (1e-12)",
+     "value": "7/7 spikes, max Δt=1.67e-05 ms",
+     "threshold": "same count, Δt < 1% of dt (0.0001 ms)",
+     "verdict": "PASS",
+     "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+    },
+    {
+     "skill": "HH",
+     "check": "RK4 dt=0.02 ms: interpolated spike times vs DOP853 events (1e-12)",
+     "value": "7/7 spikes, max Δt=5.47e-05 ms",
+     "threshold": "same count, Δt < 1% of dt (0.0002 ms)",
+     "verdict": "PASS",
+     "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+    },
+    {
+     "skill": "HH",
+     "check": "RK4 dt=0.05 ms: interpolated spike times vs DOP853 events (1e-12)",
+     "value": "7/7 spikes, max Δt=2.85e-04 ms",
+     "threshold": "same count, Δt < 1% of dt (0.0005 ms)",
+     "verdict": "PASS",
+     "note": "raw step-crossing times are quantised to dt; interpolation isolates integration error"
+    },
+    {
+     "skill": "HH",
+     "check": "dt=0.1 ms (outside guard) loses spikes — guard justified",
+     "value": 2,
+     "threshold": "≠ reference count",
+     "verdict": "PASS",
+     "note": "adapter rejects dt > 0.05"
+    },
+    {
+     "skill": "HH",
+     "check": "rheobase behaviour: f(I=0)=0 and f increases with I",
+     "value": [
+      0,
+      0,
+      68.32467887402511,
+      86.46928610959343,
+      108.60711376597685
+     ],
+     "threshold": "f0=0, monotone ≥5 µA/cm²",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "dyn.kuramoto.network",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [
+    "rand.mulberry",
+    "rand.gauss.boxmuller"
+   ],
+   "io": {
+    "in": "{adj (flat [j,w,...] per node), K, sigma, f0, df, steps, seed}",
+    "out": "{r: order parameter series}"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)",
+    "DISCOVERY ENGINE"
+   ],
+   "checks": [
+    {
+     "check": "contract.test: only K changes (0 vs 80), mean r over 5 seeds rises by >0.2",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {
+    "ms_per_1000_steps_51_osc": 8.304734999896027
+   },
+   "comparison": null,
+   "caveat": "Euler–Maruyama, dt=2 ms; K normalised by mean node strength",
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "dyn.kuramoto.Kc",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "df (Hz, Gaussian sd)",
+    "out": "Kc (rad/s), mean-field"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "NEURAL CORE (физиология/симуляция)"
+   ],
+   "checks": [
+    {
+     "skill": "Kc",
+     "check": "formula vs Kuramoto mean-field theory (Gaussian g, σ in Hz)",
+     "value": 0,
+     "threshold": "<1e-12",
+     "verdict": "PASS",
+     "note": "valid for all-to-all mean field; on sparse connectome only an approximation"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": "Mean-field all-to-all value; on the sparse connectome only an orientation mark",
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "prov.journal.hashchain",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "NA-CORE engine (index.html)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "index.html",
+    "file_sha256": "2ce48a2bed78a10dcb24985c8d25cf59b2f7de2e36dbb02d4906156bcc04aca7"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [
+    "hash.fnv1a32"
+   ],
+   "io": {
+    "in": "model with step/hash/apply",
+    "out": "journal{record,verifyChain,replay}"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "SCIENTIFIC MEMORY",
+    "AI AUTO-LOOP",
+    "GENESIS CORE (анализ, гипотезы)"
+   ],
+   "checks": [
+    {
+     "skill": "Journal",
+     "check": "hash chain valid before tamper",
+     "value": true,
+     "threshold": true,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "skill": "Journal",
+     "check": "tamper of past event detected",
+     "value": false,
+     "threshold": false,
+     "verdict": "PASS",
+     "note": ""
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": "FNV-1a 32-bit is a checksum, not cryptographic: detects accidents, not a forger. Use fortress.gate / durable for adversarial integrity.",
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "bus.events.topic",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "Нейроатлас v193 · 93_hq",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "BrainTripleView_v193.html",
+    "module": "93_hq (bus part)",
+    "file_sha256": "22ce3ac525888bb55c62851931dd63b131f7ce9e9d9afe41c40f2aa95f1b0ae3"
+   },
+   "license": "no license file in repo — owner code (Maris); internal reuse only until a license is chosen",
+   "deps": [],
+   "io": {
+    "in": "-",
+    "out": "{emit,on,history,count,hash}"
+   },
+   "engines": [
+    "NEURO ATLAS",
+    "AI AUTO-LOOP",
+    "MASTER AI",
+    "GENESIS CORE (анализ, гипотезы)"
+   ],
+   "checks": [
+    {
+     "check": "contract.test: topics/wildcard/unsubscribe/isolation/history≤300",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "caveat": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original adopted unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "fortress.gate.ed25519",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/fortress.mjs",
+    "file_sha256": "cc21e3071575a45a7a5981c0e95991ed638ceb3780a78f4f24a313d8f6ca4d41",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Двухключевой гейт: подписи верификатора и владельца, срок, nonce, анти-replay → ALLOW/HOLD",
+   "engines": [
+    "FORTRESS CORE",
+    "GENESIS CORE (анализ, гипотезы)",
+    "AI AUTO-LOOP",
+    "MASTER AI",
+    "NEURO ATLAS"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    },
+    {
+     "check": "replay of 200 admitted requests",
+     "value": "200/200",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {
+    "admitted": 2000,
+    "of": 2000,
+    "per_admit_ms": 0.203692770499998,
+    "admits_per_s": 4909,
+    "replay_rejected": "200/200"
+   },
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "caveat": "replay store is process-local (Set, max 100 000 → then fail-closed HOLD)",
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "fortress.transaction",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/transaction.mjs",
+    "file_sha256": "7dd4bfd60a164b337531f68336dff9107bd502cf411abdb2ae57512127c3e4ad",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Транзакция состояния с допуском через гейт по точным дайджестам baseline/candidate",
+   "engines": [
+    "FORTRESS CORE",
+    "GENESIS CORE (анализ, гипотезы)",
+    "MASTER AI"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "fortress.durable.sqlite",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/durable.mjs",
+    "file_sha256": "2010e6f61b7a8507e57280a74b242ccbc86a0e03507ab511783af5584a3acbdd",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto",
+    "node:sqlite (Node ≥22, experimental)"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "SQLite-хранилище допущенных состояний: хеш-цепь, якорь, анти-replay в одной транзакции",
+   "engines": [
+    "FORTRESS CORE",
+    "SCIENTIFIC MEMORY",
+    "MASTER AI",
+    "GENESIS CORE (анализ, гипотезы)"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {
+    "apply_median_ms_at_history": {
+     "10": 0.965,
+     "100": 1.071,
+     "500": 2.344,
+     "1000": 2.908
+    },
+    "db_bytes": 4390440,
+    "note": "check() re-verifies the full hash chain on every apply → O(n) per commit"
+   },
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "caveat": "Every apply re-verifies the whole chain: 0.97 ms @10 → 2.9 ms @1000 commits (linear). Fine for a registry, not for high-rate storage. Not rewritten: full re-check is a deliberate tamper defence; proposal = verified checkpoint + incremental check, to be measured.",
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "ops.recovery.hold",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/recovery.mjs",
+    "file_sha256": "ca4a27ed67ad94e4d2ffee0c30991a458f8f5c0a3d3a255360027f5f53660785",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto",
+    "node:sqlite (Node ≥22, experimental)"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Восстановление после сбоя: незавершённые задачи → HOLD, внешние действия не повторяет",
+   "engines": [
+    "AI AUTO-LOOP",
+    "MASTER AI",
+    "FORTRESS CORE"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "memory.governed",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/memory.mjs",
+    "file_sha256": "a5c1bb3a97cfba994014551318dd49a31c1b780684461817bae1caf87da149dc",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Рабочая/эпизодическая память + знание только через гейт",
+   "engines": [
+    "SCIENTIFIC MEMORY",
+    "GENESIS CORE (анализ, гипотезы)",
+    "AI AUTO-LOOP",
+    "MASTER AI Academy"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "evolution.governed",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/evolution.mjs",
+    "file_sha256": "9fa3f6d77593c3945f825334155df24781e69b5bd447da872014635d6cde4b10",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Эволюция кандидатов под гейтом",
+   "engines": [
+    "AI AUTO-LOOP",
+    "GENESIS CORE (анализ, гипотезы)",
+    "MASTER AI Academy"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "access.sessions",
+   "version": "1.0.0",
+   "kind": "app-specific",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/access.mjs",
+    "file_sha256": "f35348927dc29e7afc2a054b6a39ecfd716eaee180228354cf5e22ca0b11ba7f",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Сессии акторов и роли",
+   "engines": [
+    "MASTER AI"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "budget.limits",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/budget.mjs",
+    "file_sha256": "a8c1eac69f523f5e6939b97be816e2c71e99a887146c6f7a273f7a166bb4d921",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Бюджеты и резервы ресурсов",
+   "engines": [
+    "MASTER AI",
+    "AI AUTO-LOOP"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "business.intelligence",
+   "version": "1.0.0",
+   "kind": "app-specific",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/intelligence.mjs",
+    "file_sha256": "19d93c078fb8b6f8149ea38a4044ee6a03e00665a7a210aa9be29ff3ef9d821d",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Аналитика бронирований студии (загрузка, выручка) — специфично для MASTER AI",
+   "engines": [
+    "MASTER AI"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "bridge.genesis.readonly",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/bridge.mjs",
+    "file_sha256": "a25ce79cc8df260c8f569835f7e96cd2ffdf3c782dfaf2d4daef3e8a22c6c606",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Мост чтения к GENESIS (Python-фикстура, не настоящий GENESIS)",
+   "engines": [
+    "MASTER AI",
+    "GENESIS CORE (анализ, гипотезы)"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "coordinator.unified",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/coordinator.mjs",
+    "file_sha256": "143e71c4fb4fce65bb24c944b3d98957ad2382ed2eb2bc67a4f100c44dbf1ce5",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Координатор задач",
+   "engines": [
+    "MASTER AI",
+    "AI AUTO-LOOP"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "control.server",
+   "version": "1.0.0",
+   "kind": "app-specific",
+   "layer": "MASTER AI Unified Core (Resilience v1)",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "path": "MASTER-AI-UNIFIED-CORE-RESILIENCE-v1.zip → core/server.mjs",
+    "file_sha256": "a72c43194f8fe0bb7a0ac691ce56b86c41ecf1778a18c0bda2515ff8e345c02f",
+    "zip_sha256": "88b2e61114dfc7287ec8bac73b290ccc27ca71bc7129539d4f4d29fcb781f868"
+   },
+   "license": "no license declared (private package, owner code)",
+   "deps": [
+    "node:crypto"
+   ],
+   "io": {
+    "in": "see docs/CONTRACTS.md",
+    "out": "decision objects (ALLOW/COMMIT/HOLD)"
+   },
+   "purpose": "Пульт управления (CONTROL_KEY, HOLD для неподключённых проб)",
+   "engines": [
+    "MASTER AI"
+   ],
+   "checks": [
+    {
+     "check": "own suite node --test core/*.test.mjs (run in this session)",
+     "value": "157/157",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "adopted unchanged; README: no production readiness claim"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  },
+  {
+   "id": "ai.gateway.claude",
+   "version": "1.0.0",
+   "kind": "universal",
+   "layer": "Нейроатлас v193 · 02_ai",
+   "origin": {
+    "repo": "garikmarik911-art/Neuro---Atlas-",
+    "commit": "25b284d",
+    "sha256": "22ce3ac525888bb55c62851931dd63b131f7ce9e9d9afe41c40f2aa95f1b0ae3",
+    "path": "BrainTripleView_v193.html",
+    "module": "02_ai",
+    "file_sha256": "22ce3ac525888bb55c62851931dd63b131f7ce9e9d9afe41c40f2aa95f1b0ae3"
+   },
+   "license": "no license file in repo — owner code",
+   "deps": [
+    "window.claude.use (artifact runtime)"
+   ],
+   "io": {
+    "in": "ask(prompt,{json,tier,timeout,key})",
+    "out": "Promise<{text}|object>, errors {code}"
+   },
+   "purpose": "Единый ИИ-шлюз: таймаут, защита от двойных нажатий, коды ошибок, разбор JSON",
+   "engines": [
+    "NEURO ATLAS",
+    "AI AUTO-LOOP",
+    "MASTER AI",
+    "GENESIS CORE (анализ, гипотезы)"
+   ],
+   "checks": [
+    {
+     "check": "contract.test (vm sandbox): unavailable without runtime",
+     "verdict": "PASS"
+    },
+    {
+     "check": "contract.test (vm sandbox): timeout/busy/shape/fenced JSON/not_granted",
+     "verdict": "PASS"
+    }
+   ],
+   "measures": {},
+   "comparison": null,
+   "lineage": [
+    {
+     "v": "1.0.0",
+     "what": "original v192 module, unchanged"
+    }
+   ],
+   "verdict": "VERIFIED",
+   "fortress": {
+    "decision": "HOLD",
+    "reason": "owner public key not pinned",
+    "owner_key_pinned": false,
+    "verifier_pub_sha256": "310b3905a6653b80"
+   },
+   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+  }
+ ],
+ "inventory": [
+  {
+   "unit": "BrainTripleView_v193.html · 54_figure3d",
+   "purpose": "Движок 3D-фигуры canvas-2D (скелет, мышцы, походка, приступы)",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Кандидат в NEURAL CORE после выделения API"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · 92_deficit",
+   "purpose": "Поражение → поза скелета",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Связан с 54; правила учебные"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · 93_hq",
+   "purpose": "Штаб: 9 панелей + цепочка происхождения (шина извлечена отдельно)",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "UI специфичен"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · 59_health",
+   "purpose": "Цикл проверить → записать → восстановить",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Идея совпадает с ops.recovery.hold"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · 63–67_knowledge",
+   "purpose": "Научное ядро: утверждения с источниками",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Кандидат в SCIENTIFIC MEMORY (нужен экспорт в JSON)"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · 96_guide",
+   "purpose": "AHA/ASA 2026 — окна лечения",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Медицина: перенос только с рецензией"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · 96b–d_cascade",
+   "purpose": "Численный каскад + генератор гипотез",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Кандидат в DISCOVERY ENGINE; не проверялся здесь"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · 96e_anat_lab",
+   "purpose": "Лаборатория анатомии",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "UI"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · 98_i18n",
+   "purpose": "Перевод интерфейса на лету, 10 языков",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Универсальная механика, привязана к DOM"
+  },
+  {
+   "unit": "BrainTripleView_v193.html · ORG (Организм)",
+   "purpose": "Реконсилер want/probe/apply/ok с лимитом лечения",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Универсальный паттерн; привязан к readApp()"
+  },
+  {
+   "unit": "NEURO_ATLAS_2070_v33_COMPACT_CORE.zip",
+   "purpose": "UI-прототип: панель движений, камеры",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "Свой отчёт: 10/10 блоков JS проходят синтаксис; E2E в браузере не подтверждён",
+   "sha256": "6287ce8d5d70ccacae6decf90a2f9d531603fa82c8d0765bd7d207a8a3295000"
+  },
+  {
+   "unit": "NEURO_ATLAS_2070_LOCAL_SERVER.zip",
+   "purpose": "Локальный сервер (python http) + three 0.160 из CDN",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "server.py — 973 байта, stdlib",
+   "sha256": "49284bdd198f9b3231d9db041bb7daaddc2e5de17c9bd82f00ae851b7c1c0591"
+  },
+  {
+   "unit": "BrainTripleView.jsx (928 КБ)",
+   "purpose": "Старый React-исходник",
+   "kind": "app-specific",
+   "status": "INVENTORIED",
+   "note": "INTEGRATION_MAP: кандидат на удаление владельцем — не трогать"
+  },
+  {
+   "unit": "genesis-discovery (repo)",
+   "purpose": "Пустой: только README",
+   "kind": "-",
+   "status": "EMPTY",
+   "note": "Запись из этой сессии запрещена (нет доступа GitHub App)"
+  }
+ ],
+ "missing": [
+  {
+   "file": "MASTER-AI-unified-multimaster-v2-candidate.zip",
+   "sha256": "4e72307366dd9397114aa3e29739d5397453c8fbd97b0a96105cfb163e37fcce",
+   "entries": 88,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "GENESIS-CORE-3.1.0a27-unreleased (3).zip",
+   "sha256": "86826d0faefc873457ae4cddaaa638405f5bddcc3c2945effae22ec59be246c1",
+   "entries": 322,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "GENESIS-CORE-patch-candidate.zip",
+   "sha256": "9055ee19e60263d75a534756998c671acf408e8021d28657cd99cc9ab50c4559",
+   "entries": 290,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "auto-loop-governance.zip",
+   "sha256": "c213056b641bdf1119647d89a4b04760c1ad6a1c23f11475f88e1f5bb24f4f22",
+   "entries": 9,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "auto-loop (1).zip",
+   "sha256": "505212565b100a5ab2b19a02912dcd7cff5deab52ef830b6e30d269de52e6ce7",
+   "entries": 23,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "GENESIS_CORE_GPT_LOOP_starter.zip",
+   "sha256": "f877f94886c945ea810b95f33ddf3f43acfc30610675433a24fd700b34bbe18b",
+   "entries": 3,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "genesis-loop-0.1.0.zip",
+   "sha256": "59956d367d235b2b1eb379181157d74936e0d65dd5dae0913bdeda226151c7b4",
+   "entries": 16,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "Auto-Company-main.zip",
+   "sha256": "a11cae896cdf904d6b85d2aee7ad2d7e6d7fbc3043278683bbef857529275b52",
+   "entries": 353,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "AutoLoop-Windows.zip",
+   "sha256": "873766ba38d6876587fb56902825910599764c7d5482d3b0246b70119206b89a",
+   "entries": 10,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "AI-AUTO-LOOP-FORTRESS-CORE-v0.1.0.zip",
+   "sha256": "a72eff44ec11b2889c96f8fa06c3065a97b19611ac62d459c00fd9d1da184479",
+   "entries": 11,
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  },
+  {
+   "file": "GENESIS_INTEGRATION_BLUEPRINT.md",
+   "sha256": "74dab3ae2cf02eb348a36ba5f956ccfa17e52bcaf9ae688a6ac2825ebc6453ac",
+   "status": "REFERENCED, NOT AVAILABLE IN SESSION"
+  }
+ ],
+ "summary": {
+  "entries": 31,
+  "verified": 31,
+  "universal": 28,
+  "improved_adopted": 2,
+  "improvement_rejected": 1,
+  "production": 0,
+  "hold": 31
+ }
+}
