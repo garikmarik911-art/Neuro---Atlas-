@@ -998,7 +998,12 @@
     "owner_key_pinned": false,
     "verifier_pub_sha256": "310b3905a6653b80"
    },
-   "status": "VERIFIED · HOLD (ждёт подписи владельца)"
+   "status": "VERIFIED · HOLD (ждёт подписи владельца) · исходный v1: FAIL",
+   "original_v1": {
+    "verdict": "FAIL",
+    "failed_checks": 6,
+    "note": "исходная функция из index.html не проходит проверку; в реестре — только замена v2"
+   }
   },
   {
    "id": "neuro.hodgkin-huxley.rk4",

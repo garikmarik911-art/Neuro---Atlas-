@@ -82,6 +82,8 @@ for (const s of SKILLS) {
   if (!e.lineage.length) e.lineage = [{ v: s.version, what: 'original adopted unchanged' }];
   const fails = e.checks.filter(c => c.verdict !== 'PASS' && !String(c.check).startsWith('v1 (original)'));
   e.verdict = fails.length ? 'FAIL' : e.checks.length ? 'VERIFIED' : 'UNTESTED';
+  const v1Fail = e.checks.filter(c => String(c.check).startsWith('v1 (original)') && c.verdict !== 'PASS');
+  if (v1Fail.length) e.original_v1 = { verdict: 'FAIL', failed_checks: v1Fail.length, note: 'исходная функция из index.html не проходит проверку; в реестре — только замена v2' };
   entries.push(e);
 }
 
@@ -145,7 +147,7 @@ const BANK = H + '/skillbank/bank', ownerPub = loadOwner(BANK);
 for (const e of entries) {
   const r = admit({ createGate, payload, entry: e, verifier, ownerPubPem: ownerPub, approval: loadApproval(BANK, proposalFor(e).proposal_id) });
   e.fortress = { decision: r.decision, reason: r.reason || null, owner_key_pinned: !!ownerPub, verifier_pub_sha256: createHash('sha256').update(verifier.publicPem).digest('hex').slice(0, 16) };
-  e.status = e.verdict !== 'VERIFIED' ? 'REJECTED' : r.decision === 'ALLOW' ? 'PRODUCTION' : 'VERIFIED · HOLD (ждёт подписи владельца)';
+  e.status = (e.verdict !== 'VERIFIED' ? 'REJECTED' : r.decision === 'ALLOW' ? 'PRODUCTION' : 'VERIFIED · HOLD (ждёт подписи владельца)') + (e.original_v1 ? ' · исходный v1: FAIL' : '');
 }
 
 const reg = { name: 'GENESIS SKILL BANK', version: '1.0.0', built: new Date().toISOString(), interface: 'adapters/skill_interface.mjs (standard component interface v1)', sources: { ...Object.fromEntries(Object.entries(SRC).map(([k, v]) => [k, { repo: v.repo, commit: v.commit, sha256: v.sha256 }])), zips },
